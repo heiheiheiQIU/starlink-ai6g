@@ -28,6 +28,7 @@ experiments/runs/
 
 # 前端（未来）
 node_modules/
+.pnpm-store/
 dist/
 frontend/dist/
 *.tsbuildinfo

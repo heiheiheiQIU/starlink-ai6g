@@ -133,16 +133,16 @@ export const MAIN_SLIDES = Object.freeze([
     evidence: [figure(FIG.formal, '版本与配对', '正式输入、三策略运行、配对统计和发布流程')],
     supportingFacts: ['预登记180条唯一输入，覆盖18工况×10轨迹', '三策略共540/540次运行，失败、缺失和重试均为0', '模型、配置、统计规则、数据划分和结果包以哈希绑定'],
     businessMeaning: '评委看到的不只是结果数字，还能看到结果如何生成、为何可以复查。',
-    sourceNote: '核心统计产物已完成双人独立复核；统一发布对象待生成。',
+    sourceNote: '核心统计产物已完成双人独立复核；统一发布对象已完成哈希绑定。',
   },
   {
-    id: 'S12', section: '04 上线校验', layout: 'engineering-boundary', status: '未完成',
+    id: 'S12', section: '04 上线校验', layout: 'engineering-boundary', status: '负结果已发布',
     title: '模型上线校验保留可靠规则基线',
-    claim: '540/540次运行完成，冻结模型未通过域外上线条件，规则策略继续提供可用调度。',
+    claim: '540/540次运行完成，统一发布校验确认冻结模型未通过域外上线条件，规则策略继续提供可用调度。',
     evidence: [figure(FIG.reliability, '上线边界', '模型失效识别、规则回退和发布状态控制')],
-    supportingFacts: ['EDF 46.54%，Value 51.15%，Learned 0%', '2160次Learned决策全部选择idle，推理回退0次', '统计结论为负；双人复核完成，统一发布状态待同步'],
+    supportingFacts: ['EDF 46.54%，Value 51.15%，Learned 0%', '2160次Learned决策全部选择idle，推理回退0次', '两组正式结论均为负；发布范围仅限本批登记合成域'],
     businessMeaning: '系统保留完整结果并阻止失效模型进入上线结论，规则基线维持业务可执行性。',
-    sourceNote: '结果包SHA efa801d9…；正式四档口径保持“未完成”，直至统一发布对象通过校验。',
+    sourceNote: '统一发布版本 formal-v2-release-20261112-v1；发布对象SHA c26a97658b0b…；原始摘要SHA 872a7102…保持不变。',
   },
   {
     id: 'S13', section: '05 核心创新', layout: 'engineering-boundary', status: '已实现',
@@ -169,7 +169,7 @@ export const MAIN_SLIDES = Object.freeze([
     evidence: [figure(FIG.architecture, '闭环总览', '健康感知、智能评分、可行性校验、协议执行与证据反馈')],
     supportingFacts: ['6G通信状态进入候选价值估计', '评分与协议执行解耦，异常时由规则策略接管', '预登记实验和版本证据使结果可复查'],
     businessMeaning: '作品的核心价值是让有限连接优先服务更重要的任务，同时诚实呈现模型适用范围。',
-    sourceNote: '当前结论范围：合成仿真与工程验证；540次技术结果已复算，正式发布复核中。',
+    sourceNote: '当前结论范围：登记合成域与工程验证；540次结果完成，统一发布结论为负。',
   },
 ]);
 

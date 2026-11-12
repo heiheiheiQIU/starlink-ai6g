@@ -1,8 +1,12 @@
 # 星地智调
 
-> 2026-11-07 最新裁决：原 formal_v1 的 180 条输入统一归档为 engineering_regression_v1。正式实验使用预登记的 formal_v2，生成前等待三方冻结。分支、复验记录和当前命令见[远端复验交接](docs/handoffs/B_remote_review_2026-11-07.md)。
+> 2026-11-12 最新状态：A/C结果复核已合并，B生成了[独立统一发布对象](docs/evidence/B/unified_release_2026-11-12/release.json)，两组正式合成域结论均为负。原始540次结果、模型和summary字节保持不变，原始pending字段不改写。前端、报告与PPT读取独立发布状态。C已完成11月10日原包异机验收，新封版包另行记录验收。新训练和Hybrid均未启用。
 
-更新：2026-11-04，当前为 **B 的 WP2 learned集成候选**。learned已接入Runner/Guard及五接口，暖评分100ms预算、超时/异常EDF回退与Windows进程回收已验证。后端552通过、1项Linux专用跳过；前端61及构建通过。真实HTTP三策略配对运行完成，属于开发验证，尚无正式AI收益结论。接收与复跑见[WP2交接](docs/handoffs/B_WP2_learned_2026-11-04.md)。
+定稿接手入口：[B统一发布与封版交付](docs/handoffs/B_统一发布与封版交付_2026-11-12.md)、[新版离线交付包](deliveries/B_final_release_20261112_v1.zip)。
+
+审计后补交：[原始离线 ZIP 与独立哈希说明](deliveries/README.md)、[C 第二台电脑验收交接单](docs/handoffs/B_C_原包与第二机验收_2026-11-10.md)。运行包保持原字节，A 批准前不扩充训练数据。
+
+本轮集成验证：后端全库 741 通过、1 项 Linux 专用跳过；前端 132 测试、TypeScript 与生产构建通过；材料检查11项通过。learned 已接入 Runner/Guard 及五接口，异常 EDF 回退与 Windows 进程回收保留。原 WP2 集成历史见[WP2交接](docs/handoffs/B_WP2_learned_2026-11-04.md)。
 
 当前候选以WP1统一版本为基础，已纳入A审计657f39c和C复核63c7740。A可按[B确认的教师支持域](docs/handoffs/B_teacher_support_2026-11-04.md)开展新版本小批生成与审计；此前进度见[B接续记录](docs/handoffs/B_next_readiness_2026-11-04.md)。原始分支与回执保留，共享main尚未更新。
 
@@ -11,8 +15,8 @@
 - 规则链路：任务/窗口/能量 → EDF 或 value → Guard → 发送/接收/ACK/重传/去重 → 事件、指标和 ZIP。
 - learned：可独立加载冻结权重并调用 `score_actions`；Runner/API 已支持 `edf`、`value`、`learned`，异常与结构全mask回退保持可追溯。
 - 健康：正式适配器使用显式 synthetic 观测误差界；旧权重支持冻结 NPZ 离线推理。raw_fraction 不能作为 SOC、容量或在线原生 RUL。
-- 前端：离线流程演示、历史规则矩阵、按已有 run_id 读取状态、事件和结果。对比页的新建运行和 learned 对比仍为明确标识的契约样例，尚未完成现场重算闭环。
-- 旧矩阵为 180 轨迹×两规则共 360 次合成运行；正式 AI 实验、成熟优化器与真实卫星验证尚未完成。
+- 前端：离线流程演示、历史规则矩阵、八项参数真实沙盒运行、共享 run_id、按策略事件回放、真实结果比较和 ZIP 导出；历史示例与真实来源分别标识。
+- 旧矩阵为 180 轨迹×两规则共 360 次开发运行；formal_v2 为另行冻结的 180 轨迹×三策略共 540 次，Learned 加权按时交付率为 0，EDF 为 46.54%，Value 为 51.15%。成熟优化器与真实卫星验证尚未完成。
 
 WP1集成顺序与历史验证见 [WP1 交接](docs/handoffs/B_WP1_integration_2026-11-03.md)。
 

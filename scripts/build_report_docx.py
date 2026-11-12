@@ -219,6 +219,7 @@ def _style_table_layout(table) -> None:
     }
     widths = presets.get(column_count, [15.0 / max(column_count, 1)] * column_count)
 
+    keep_small_table_together = len(table.rows) <= 5
     for row_index, row in enumerate(table.rows):
         tr_pr = row._tr.get_or_add_trPr()
         if tr_pr.find(qn("w:cantSplit")) is None:
@@ -246,6 +247,11 @@ def _style_table_layout(table) -> None:
                 paragraph.paragraph_format.space_before = Pt(0)
                 paragraph.paragraph_format.space_after = Pt(0)
                 paragraph.paragraph_format.line_spacing = 1.0
+                # Compact tables should remain one visual unit.  On larger
+                # tables, keep the repeated header with the first data row so
+                # a page never ends with an isolated header.
+                if (keep_small_table_together and row_index < len(table.rows) - 1) or row_index == 0:
+                    paragraph.paragraph_format.keep_with_next = True
                 if row_index == 0:
                     paragraph.alignment = WD_ALIGN_PARAGRAPH.CENTER
                 for run in paragraph.runs:

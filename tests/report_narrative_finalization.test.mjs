@@ -37,9 +37,10 @@ test('background explains six causal layers instead of relying on policy slogans
 test('formal-result narrative leads with completeness and preserves every limitation', () => {
   const validation = between('### （四）验证情况', '### （五）风险与缓解');
   assert.ok(validation.indexOf('540/540') < validation.indexOf('2160'), 'completion evidence must precede detailed model limitation');
-  for (const phrase of ['46.54%', '51.15%', '2160', 'result_signoff=pending', '−46.54', '−51.15']) {
+  for (const phrase of ['46.54%', '51.15%', '2160', 'result_signoff=accepted', 'result_signoff=pending', 'formal_verdict=负', '−46.54', '−51.15']) {
     assert.match(validation, new RegExp(phrase), `validation missing ${phrase}`);
   }
+  assert.match(validation, /formal-v2-release-20261112-v1/);
   assert.match(validation, /规则基线.*可用|可用.*规则基线/s);
   assert.match(validation, /不得上线|阻止.*上线|上线校验/s);
 });
