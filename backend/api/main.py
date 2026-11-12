@@ -59,6 +59,9 @@ def create_app(root=None,*,worker=execute_run,timeout_s=120.0,assistant_service=
     def events(identity:str,after:int=Query(0,ge=0),limit:int=Query(500,ge=1,le=2000)):
         return service.events(identity,after,limit)
 
+    @app.get('/runs/{identity}/context')
+    def run_context(identity:str): return service.context(identity)
+
     @app.get('/runs/{identity}/results')
     def results(identity:str):
         folder=service.completed(identity)

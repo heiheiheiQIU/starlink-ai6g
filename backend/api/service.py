@@ -212,6 +212,37 @@ class RunService:
         return EventsPage(run_id=identity,events=batch,next_after=batch[-1].event_id if batch else after,
                           has_more=len(rows)>query.limit).model_dump()
 
+    def context(self,identity):
+        folder=self.folder(identity);state=self.status(identity)
+        compiled_path=checked_file(folder,'compiled_config.json')
+        request_path=checked_file(folder,'config.json')
+        if compiled_path.is_file():
+            config=json.loads(read_text(compiled_path));data_source='standard_scenario'
+        else:
+            request=RunRequest.model_validate_json(read_text(request_path))
+            config=request.config;data_source='configured_run'
+        scenario=config.get('scenario') if isinstance(config,dict) else None
+        if not isinstance(scenario,dict):
+            raise ServiceError(500,'INTERNAL_RUN_ERROR','Run context is unavailable',reason='SCENARIO_UNAVAILABLE')
+        health_rows=scenario.get('health_observations')
+        health=health_rows[0] if isinstance(health_rows,list) and health_rows else None
+        windows=scenario.get('forecast_windows')
+        tasks=scenario.get('tasks')
+        if not isinstance(health,dict) or not isinstance(windows,list) or not isinstance(tasks,list):
+            raise ServiceError(500,'INTERNAL_RUN_ERROR','Run context is unavailable',reason='OBSERVATION_UNAVAILABLE')
+        latest_snapshot=None
+        events_path=checked_file(folder,'events.jsonl')
+        if events_path.is_file():
+            for line in read_text(events_path).splitlines():
+                event=Event.model_validate_json(line)
+                if event.event_type=='snapshot': latest_snapshot=event.data.model_dump()
+        evidence=['config.json']
+        if compiled_path.is_file(): evidence=['compiled_config.json','sandbox.json']
+        if events_path.is_file(): evidence.append('events.jsonl')
+        return dict(run_id=identity,status=state['status'],data_source=data_source,
+            health=health,forecast_windows=windows,tasks=tasks,latest_snapshot=latest_snapshot,
+            forecast_version=scenario.get('forecast_version'),evidence=evidence)
+
     def export(self,identity):
         folder=self.completed(identity)
         request=RunRequest.model_validate_json(checked_file(folder,'config.json').read_text(encoding='utf-8'))
