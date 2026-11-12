@@ -21,7 +21,7 @@ test('main deck contract keeps hero endpoints and critical boundaries', async ()
   assert.equal(MAIN_SLIDES[14].layout, 'hero');
   assert.match(JSON.stringify(MAIN_SLIDES[7]), /观测条件/);
   assert.match(JSON.stringify(MAIN_SLIDES[7]), /仿真真值/);
-  assert.equal(MAIN_SLIDES[10].status, '未完成');
+  assert.equal(MAIN_SLIDES[11].status, '未完成');
 });
 
 test('builder exposes 15-page main deck and deterministic preview paths', async () => {
