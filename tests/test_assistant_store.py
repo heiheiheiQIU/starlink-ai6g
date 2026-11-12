@@ -75,3 +75,23 @@ def test_store_reindexes_changed_verified_document_without_duplicates(tmp_path):
     assert second["document_count"] == first["document_count"] == 1
     assert second["chunk_count"] == first["chunk_count"] == 1
     assert "模型版本" in store.search("模型版本", limit=1)[0].content
+
+
+def test_store_prioritizes_health_scheduling_evidence_over_generic_project_risks(tmp_path):
+    _write(
+        tmp_path,
+        "docs/contracts/README.md",
+        "# 健康感知调度\n\nHealthEstimate 的 SOC 下界、容量下界与能量下界共同约束通信预算，健康风险升高时调度器优先发送异常摘要。\n",
+    )
+    _write(
+        tmp_path,
+        "docs/report/report_v3.md",
+        "# 项目风险\n\n当前项目风险影响模型状态，调度实验需要继续复核，决策过程不得美化。\n",
+    )
+    store = KnowledgeStore(tmp_path / "knowledge.sqlite3", tmp_path)
+    store.ensure_index()
+
+    hits = store.search("当前健康状态如何影响调度决策？", limit=2)
+
+    assert hits[0].source_path == "docs/contracts/README.md"
+    assert "通信预算" in hits[0].content

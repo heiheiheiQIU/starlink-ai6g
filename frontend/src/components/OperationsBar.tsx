@@ -33,12 +33,13 @@ export function OperationsBar({
       : session.connection === 'offline'
         ? '任务服务离线'
         : '任务服务未接入'
+  const displayIdentity = session.mode === 'fixture' ? '标准场景 · XA-202608' : session.runId
   return (
     <section className="operations-bar" aria-label="工程运行状态">
       <div className="operations-bar__identity">
         <span className={`operations-mode operations-mode--${session.mode}`}>{modeLabel}</span>
         <div>
-          <strong>{session.runId ?? '尚未创建任务实例'}</strong>
+          <strong>{displayIdentity ?? '尚未创建任务实例'}</strong>
           <small>
             <span>{connectionLabel}</span>
             <span aria-hidden="true"> · </span>

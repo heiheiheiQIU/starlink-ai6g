@@ -9,6 +9,7 @@ import type {
   RunCreated,
   RunRequest,
   RunStatusResponse,
+  RunContextResponse,
 } from '../types/contracts'
 
 function jsonResponse(body: unknown, status = 200): Response {
@@ -106,6 +107,28 @@ describe('run api client', () => {
 
     await api.getEvents('run-1')
     expect(fetchFn).toHaveBeenCalledWith('http://x/runs/run-1/events', undefined)
+  })
+
+  it('reads authoritative health and window context without deriving fields', async () => {
+    const context: RunContextResponse = {
+      run_id: 'run-1',
+      status: 'running',
+      data_source: 'standard_scenario',
+      health: {
+        soc_est: 0.5, soc_lower: 0.49, capacity_Wh_est: 20, capacity_lower_Wh: 19.6,
+        energy_lower_Wh: 9.604, rul_est: null, rul_unit: null,
+        uncertainty_method: 'synthetic_fixed_bounds', model_version: 'sandbox-axis-v1',
+        observed_at_s: 0, available_at_s: 0, reason_codes: ['RUL_UNAVAILABLE'],
+      },
+      forecast_windows: [], tasks: [], latest_snapshot: null,
+      forecast_version: 'sandbox-axis-v1', evidence: ['compiled_config.json'],
+    }
+    const fetchFn = mockFetch()
+    fetchFn.mockResolvedValue(jsonResponse(context))
+    const api = createRunApi({ baseUrl: 'http://x/', fetchFn })
+
+    await expect(api.getContext('run-1')).resolves.toEqual(context)
+    expect(fetchFn).toHaveBeenCalledWith('http://x/runs/run-1/context', undefined)
   })
 
   it('surfaces transport failures separately from backend failures', async () => {

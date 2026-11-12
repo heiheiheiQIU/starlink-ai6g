@@ -14,6 +14,7 @@ import type {
   RunCreated,
   RunRequest,
   RunResult,
+  RunContextResponse,
   RunStatusResponse,
 } from '../types/contracts'
 
@@ -164,6 +165,11 @@ export function createRunApi({ baseUrl, fetchFn }: RunApiOptions) {
 
     /** GET /runs/{id}/events?after=&limit= → EventsPage；游标非法 422。 */
     getEvents,
+
+    /** GET /runs/{id}/context → 后端原始健康、窗口和最新快照；前端不得补算缺失字段。 */
+    getContext(runId: string): Promise<RunContextResponse> {
+      return requestJson<RunContextResponse>(`/runs/${encodeURIComponent(runId)}/context`)
+    },
 
     /** 顺序读取全部事件页；只拼接后端事件，不跨策略重排或推导。 */
     async getAllEvents(runId: string, pageLimit = 200): Promise<Event[]> {

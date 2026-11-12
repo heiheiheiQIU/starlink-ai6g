@@ -3,7 +3,7 @@ import { describe, expect, it, vi } from 'vitest'
 
 import { TransportError, type RunApi } from '../api/runs'
 import { FIXTURE_RUN_RESULT } from '../fixtures/contracts'
-import type { Event, RunRequest, RunStatusResponse } from '../types/contracts'
+import type { Event, RunContextResponse, RunRequest, RunStatusResponse } from '../types/contracts'
 import { useRun } from './useRun'
 
 const REQUEST: RunRequest = {
@@ -21,6 +21,14 @@ function completedStatus(runId: string): RunStatusResponse {
   return { run_id: runId, status: 'completed', progress: 1, active_policies: ['edf', 'value'], error: null }
 }
 
+const RUN_CONTEXT: RunContextResponse = {
+  run_id: 'run-9', status: 'running', data_source: 'configured_run',
+  health: { soc_est: 0.6, soc_lower: 0.55, capacity_Wh_est: 12, capacity_lower_Wh: 11,
+    energy_lower_Wh: 6.05, rul_est: null, rul_unit: null, uncertainty_method: 'residual_quantile',
+    model_version: 'health-v1', observed_at_s: 0, available_at_s: 0, reason_codes: ['RUL_UNAVAILABLE'] },
+  forecast_windows: [], tasks: [], latest_snapshot: null, forecast_version: 'forecast-v1', evidence: ['config.json'],
+}
+
 function spyApi() {
   const api = {
     createRun: vi.fn(),
@@ -28,6 +36,7 @@ function spyApi() {
     getResults: vi.fn(),
     getEvents: vi.fn(),
     getAllEvents: vi.fn(),
+    getContext: vi.fn(),
     exportRun: vi.fn(),
     pollUntilComplete: vi.fn(),
   }
@@ -53,6 +62,7 @@ describe('useRun', () => {
     }
     api.getRunStatus.mockResolvedValue(runningStatus('run-9'))
     api.getAllEvents.mockResolvedValue([resumedEvent])
+    api.getContext.mockResolvedValue(RUN_CONTEXT)
 
     const { result } = renderHook(() => useRun({ api }))
     await act(() => result.current.resume('run-9'))
@@ -64,9 +74,11 @@ describe('useRun', () => {
         runId: 'run-9',
         status: { status: 'running' },
         events: [resumedEvent],
+        context: RUN_CONTEXT,
       })
     })
     expect(api.getAllEvents).toHaveBeenCalledWith('run-9', 500)
+    expect(api.getContext).toHaveBeenCalledWith('run-9')
   })
 
   it('marks transport failure as offline and keeps the last known status', async () => {

@@ -91,6 +91,7 @@ export function FlowWorkspace() {
             tasks={tasks}
             onTasksChange={setTasks}
             liveEvents={controlledSession ? sharedRun?.state.kind === 'online' ? sharedRun.state.events ?? [] : [] : undefined}
+            liveContext={controlledSession && sharedRun?.state.kind === 'online' ? sharedRun.state.context ?? null : undefined}
           />
           <div className="stage-controls">
             <button

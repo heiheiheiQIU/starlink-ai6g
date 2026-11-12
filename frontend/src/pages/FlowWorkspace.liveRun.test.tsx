@@ -49,4 +49,40 @@ describe('live flow workspace', () => {
     expect(summary).toHaveTextContent('确认0')
     expect(summary).toHaveTextContent('丢失0')
   })
+
+  it('shows authoritative health context during the forecast stage', () => {
+    const controller: RunController = {
+      state: {
+        kind: 'online', runId: 'run-health-42',
+        status: { run_id: 'run-health-42', status: 'running', progress: 0.2, active_policies: ['edf'], error: null },
+        results: null,
+        events: [{ event_id: 2, run_id: 'run-health-42', policy_id: 'edf', sim_time_s: 2,
+          event_type: 'snapshot', task_id: null, block_id: null, payload_bytes: 0, overhead_bytes: 0,
+          energy_Wh: 0, reason_code: null, data: { soc_est: 0.58, energy_est_Wh: 7,
+            energy_lower_Wh: 6.05, queue_count: 2, forecast_energy_band: null,
+            policy_version: 'edf-v1', evaluation_truth: null, reason_codes: ['FORECAST_BAND_UNAVAILABLE'] } }],
+        context: {
+          run_id: 'run-health-42', status: 'running', data_source: 'configured_run',
+          health: { soc_est: 0.6, soc_lower: 0.55, capacity_Wh_est: 12, capacity_lower_Wh: 11,
+            energy_lower_Wh: 6.05, rul_est: null, rul_unit: null, uncertainty_method: 'residual_quantile',
+            model_version: 'health-v1', observed_at_s: 0, available_at_s: 0, reason_codes: ['RUL_UNAVAILABLE'] },
+          forecast_windows: [{ window_id: 'W1', start_s: 0, end_s: 40,
+            rate_profile: [{ time_s: 0, robust_bps: 8000, fast_bps: 16000 }],
+            loss_profile: [{ time_s: 0, robust_loss_prob: 0.05, fast_loss_prob: 0.1 }],
+            source: 'forecast', forecast_version: 'forecast-v1' }],
+          tasks: [], latest_snapshot: null, forecast_version: 'forecast-v1', evidence: ['config.json'],
+        },
+        offline: false, error: null,
+      },
+      create: vi.fn(), resume: vi.fn(), refresh: vi.fn(), abort: vi.fn(), exportZip: vi.fn(),
+    }
+
+    render(<RunProvider controller={controller}><FlowWorkspace /></RunProvider>)
+
+    expect(screen.getByRole('heading', { name: '窗口预测', level: 2 })).toBeInTheDocument()
+    expect(screen.getByLabelText('健康与窗口预测详情')).toHaveTextContent('在线运行数据')
+    expect(screen.getByLabelText('健康与窗口预测详情')).toHaveTextContent('60.0%')
+    expect(screen.getByLabelText('健康与窗口预测详情')).toHaveTextContent('health-v1')
+    expect(screen.getByLabelText('健康与窗口预测详情')).toHaveTextContent('RUL_UNAVAILABLE')
+  })
 })

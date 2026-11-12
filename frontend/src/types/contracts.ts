@@ -223,6 +223,18 @@ export interface RunStatusResponse {
   error: ErrorBody | null
 }
 
+export interface RunContextResponse {
+  run_id: string
+  status: RunStatus
+  data_source: 'standard_scenario' | 'configured_run'
+  health: HealthEstimate
+  forecast_windows: Window[]
+  tasks: Task[]
+  latest_snapshot: SnapshotData | null
+  forecast_version: string | null
+  evidence: string[]
+}
+
 export type NullableMetricName =
   | 'weighted_on_time_rate'
   | 'critical_task_success_rate'

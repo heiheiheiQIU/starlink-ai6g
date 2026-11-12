@@ -1,5 +1,6 @@
 import type { FlowStep, StageTask } from '../domain/flow'
-import type { Event } from '../types/contracts'
+import type { Event, RunContextResponse } from '../types/contracts'
+import { HealthForecastPanel, STANDARD_FORECAST_CONTEXT } from './HealthForecastPanel'
 import { LiveStageExperience } from './LiveStageExperience'
 import { StageExperience } from './StageExperience'
 
@@ -42,6 +43,7 @@ interface StagePanelProps {
   tasks: readonly StageTask[]
   onTasksChange: (tasks: StageTask[]) => void
   liveEvents?: readonly Event[]
+  liveContext?: RunContextResponse | null
 }
 
 function liveMetrics(stepId: FlowStep['id'], events: readonly Event[]): readonly [string, string][] {
@@ -58,7 +60,7 @@ function liveMetrics(stepId: FlowStep['id'], events: readonly Event[]): readonly
   return [['事件总数', String(events.length)], ['策略数量', String(new Set(events.map((event) => event.policy_id)).size)], ['最新事件', latest ? `e=${latest.event_id}` : '—']]
 }
 
-export function StagePanel({ step, stepNumber, tasks, onTasksChange, liveEvents }: StagePanelProps) {
+export function StagePanel({ step, stepNumber, tasks, onTasksChange, liveEvents, liveContext }: StagePanelProps) {
   const metrics =
     liveEvents !== undefined
       ? liveMetrics(step.id, liveEvents)
@@ -85,6 +87,20 @@ export function StagePanel({ step, stepNumber, tasks, onTasksChange, liveEvents 
       </div>
 
       <p className="stage-description">{step.description}</p>
+
+      {step.id === 'forecast' ? (
+        liveEvents === undefined ? (
+          <HealthForecastPanel context={STANDARD_FORECAST_CONTEXT} source="standard" />
+        ) : liveContext ? (
+          <HealthForecastPanel context={liveContext} source="online" />
+        ) : (
+          <div className="health-forecast health-forecast--waiting" role="status">
+            <span className="live-pill">在线运行数据</span>
+            <strong>正在同步健康估计与窗口详情</strong>
+            <small>页面不会使用标准场景数据填补在线任务。</small>
+          </div>
+        )
+      ) : null}
 
       {liveEvents === undefined
         ? <StageExperience key={step.id} stepId={step.id} tasks={tasks} onTasksChange={onTasksChange} />

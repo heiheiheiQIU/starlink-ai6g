@@ -9,7 +9,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 
 import { ApiError, TransportError, createRunApi, type RunApi } from '../api/runs'
-import type { Event, RunRequest, RunResult, RunStatusResponse } from '../types/contracts'
+import type { Event, RunContextResponse, RunRequest, RunResult, RunStatusResponse } from '../types/contracts'
 
 export type RunSource =
   | { kind: 'idle' }
@@ -20,6 +20,7 @@ export type RunSource =
       status: RunStatusResponse | null
       results: RunResult | null
       events: Event[] | null
+      context?: RunContextResponse | null
       offline: boolean
       error: string | null
     }
@@ -69,7 +70,7 @@ export function useRun(options: UseRunOptions = {}): RunController {
       const base =
         current.kind === 'online' && current.runId === runId
           ? current
-          : { kind: 'online', runId, status: lastStatusRef.current, results: null, events: null, offline: false, error: null }
+          : { kind: 'online', runId, status: lastStatusRef.current, results: null, events: null, context: null, offline: false, error: null }
       return { ...base, ...patch } as Extract<RunSource, { kind: 'online' }>
     })
   }
@@ -96,6 +97,14 @@ export function useRun(options: UseRunOptions = {}): RunController {
     }
   }
 
+  async function fetchContext(runId: string): Promise<RunContextResponse | null> {
+    try {
+      return await api.getContext(runId)
+    } catch {
+      return null
+    }
+  }
+
   const create = useCallback(
     async (request: RunRequest) => {
       clearSignal()
@@ -112,6 +121,7 @@ export function useRun(options: UseRunOptions = {}): RunController {
           status: lastStatusRef.current,
           results: null,
           events: null,
+          context: null,
           offline: false,
           error: null,
         })
@@ -120,9 +130,11 @@ export function useRun(options: UseRunOptions = {}): RunController {
           onStatus: async (status) => {
             lastStatusRef.current = status
             const events = await fetchEvents(created.run_id)
+            const context = await fetchContext(created.run_id)
             setOnline(created.run_id, {
               status,
               ...(events === null ? {} : { events }),
+              ...(context === null ? {} : { context }),
               offline: false,
               error: null,
             })
@@ -130,7 +142,8 @@ export function useRun(options: UseRunOptions = {}): RunController {
         })
         lastStatusRef.current = { run_id: created.run_id, status: 'completed', progress: 1, active_policies: request.policy_ids, error: null }
         const events = await fetchEvents(created.run_id)
-        setState({ kind: 'online', runId: created.run_id, status: lastStatusRef.current, results, events, offline: false, error: null })
+        const context = await fetchContext(created.run_id)
+        setState({ kind: 'online', runId: created.run_id, status: lastStatusRef.current, results, events, context, offline: false, error: null })
       } catch (error) {
         if (controller.signal.aborted) return
         const offline = error instanceof TransportError
@@ -153,9 +166,11 @@ export function useRun(options: UseRunOptions = {}): RunController {
       const status = await api.getRunStatus(runId)
       lastStatusRef.current = status
       const events = await fetchEvents(runId)
+      const context = await fetchContext(runId)
       setOnline(runId, {
         status,
         ...(events === null ? {} : { events }),
+        ...(context === null ? {} : { context }),
         offline: false,
         error: null,
       })
@@ -173,7 +188,7 @@ export function useRun(options: UseRunOptions = {}): RunController {
     async (runId: string) => {
       rememberRunId(runId)
       lastStatusRef.current = { run_id: runId, status: 'running', progress: null, active_policies: [], error: null }
-      setState({ kind: 'online', runId, status: lastStatusRef.current, results: null, events: null, offline: false, error: null })
+      setState({ kind: 'online', runId, status: lastStatusRef.current, results: null, events: null, context: null, offline: false, error: null })
       await refresh()
     },
     [refresh, storage],

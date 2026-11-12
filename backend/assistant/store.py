@@ -16,6 +16,17 @@ from .sources import SOURCE_SPECS
 _MAX_CHUNK_CHARS = 1_200
 _TARGET_CHUNK_CHARS = 900
 
+_QUERY_STOP_TERMS = {
+    "当前", "如何", "什么", "哪些", "为什么", "本次", "是否", "影响", "状态", "回答", "说明",
+}
+
+_CONCEPT_GROUPS: tuple[tuple[tuple[str, ...], tuple[str, ...]], ...] = (
+    (("健康", "电池", "soc", "rul"), ("健康", "healthestimate", "soc", "rul", "能量下界", "容量下界")),
+    (("调度", "决策", "发送", "通信", "链路"), ("调度", "决策", "发送", "通信", "链路", "优先级", "窗口")),
+    (("证据", "依据", "来源", "引用"), ("证据", "依据", "来源", "引用", "追溯")),
+    (("模型", "ai", "人工智能"), ("模型", "learned", "ai", "评分", "推理")),
+)
+
 
 def _sha256(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
@@ -54,7 +65,12 @@ def _terms(value: str) -> list[str]:
     chinese: list[str] = []
     for run in chinese_runs:
         chinese.extend(run[index : index + 2] for index in range(len(run) - 1))
-    return list(dict.fromkeys([*latin, *chinese]))[:48]
+    return [term for term in dict.fromkeys([*latin, *chinese]) if term not in _QUERY_STOP_TERMS][:48]
+
+
+def _active_concepts(query: str) -> list[tuple[str, ...]]:
+    lowered = query.lower()
+    return [evidence for triggers, evidence in _CONCEPT_GROUPS if any(trigger in lowered for trigger in triggers)]
 
 
 class KnowledgeStore:
@@ -197,6 +213,7 @@ class KnowledgeStore:
             return []
         bounded_limit = min(max(int(limit), 1), 8)
         terms = _terms(normalized)
+        concepts = _active_concepts(normalized)
         with closing(self._connect()) as connection:
             rows = connection.execute(
                 "SELECT ch.id, ch.content, d.source_path, d.title, d.collection_name "
@@ -209,8 +226,22 @@ class KnowledgeStore:
                 if matches == 0:
                     continue
                 title_matches = sum(1 for term in terms if term in row["title"].lower())
-                score = min(1.0, (matches + title_matches * 0.5) / max(len(terms), 1))
-                scored.append((score, row))
+                concept_matches = sum(
+                    min(sum(1 for marker in group if marker in haystack), 3) for group in concepts
+                )
+                concept_coverage = sum(1 for group in concepts if any(marker in haystack for marker in group))
+                stripped_content = row["content"].lstrip()
+                structure_penalty = 0.0
+                if stripped_content.startswith(("<!--", "|", "```")) or row["content"].count("|") > 18:
+                    structure_penalty = 0.28
+                raw_score = (
+                    matches / max(len(terms), 1)
+                    + title_matches * 0.12
+                    + concept_matches * 0.18
+                    + concept_coverage * 0.22
+                    - structure_penalty
+                )
+                scored.append((raw_score, row))
             scored.sort(key=lambda item: (-item[0], item[1]["source_path"], item[1]["id"]))
             selected = scored[:bounded_limit]
             connection.execute(
@@ -225,7 +256,7 @@ class KnowledgeStore:
                 title=row["title"],
                 source_path=row["source_path"],
                 content=row["content"],
-                score=round(score, 4),
+                score=round(min(1.0, score), 4),
             )
             for score, row in selected
         ]
