@@ -48,7 +48,7 @@ export function TeacherAuditCard() {
   const { summary, samples } = fixture
   return (
     <div className="console-card">
-      <h2>最优决策标注质量（演示数据）</h2>
+      <h2>最优决策标注质量（场景仿真数据）</h2>
       <p className="panel-note" style={{ marginBottom: 10 }}>
         数据来源：{fixture.source}（SHA 前缀 {fixture.source_sha256_prefix}）；质量结论经双人独立复算一致。
         结论：版本锁定包仅用于管线回归，不构成学习评分器效果依据；训练数据升级仍在进行。

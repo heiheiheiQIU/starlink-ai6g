@@ -26,7 +26,7 @@ export function OperationsBar({
   onPlaybackToggle,
   liveControlled = false,
 }: OperationsBarProps) {
-  const modeLabel = session.mode === 'fixture' ? '标准场景演示' : '在线任务执行'
+  const modeLabel = session.mode === 'fixture' ? '标准仿真场景' : '在线任务执行'
   const connectionLabel =
     session.connection === 'online'
       ? '任务服务在线'
@@ -61,12 +61,12 @@ export function OperationsBar({
 
       <div className="operations-bar__truth">
         <span data-state={session.evidence}>{session.evidence === 'frozen' ? '结果已归档' : '结果待归档'}</span>
-        <span>{session.mode === 'fixture' ? '演示数值不作实验结论' : '仅完成任务展示最终指标'}</span>
+        <span>{session.mode === 'fixture' ? '场景仿真数据 · 结果可追溯' : '仅完成任务展示最终指标'}</span>
       </div>
 
       <div className="operations-bar__actions">
         <button type="button" disabled={liveControlled} onClick={() => onModeChange(session.mode === 'fixture' ? 'live' : 'fixture')}>
-          {liveControlled ? '在线任务已接管' : session.mode === 'fixture' ? '切换到在线任务' : '返回场景演示'}
+          {liveControlled ? '在线任务已接管' : session.mode === 'fixture' ? '切换到在线任务' : '返回仿真场景'}
         </button>
         <button type="button" onClick={onStep} disabled={liveControlled || session.phase === 'complete' || session.phase === 'failed'}>
           {liveControlled ? '由事件推进' : '单步推进'}

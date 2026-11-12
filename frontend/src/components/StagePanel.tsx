@@ -106,7 +106,7 @@ export function StagePanel({ step, stepNumber, tasks, onTasksChange, liveEvents,
         ? <StageExperience key={step.id} stepId={step.id} tasks={tasks} onTasksChange={onTasksChange} />
         : <LiveStageExperience stepId={step.id} events={liveEvents} />}
 
-      <div className="stage-metrics" aria-label={liveEvents === undefined ? '当前步骤演示指标' : '当前步骤在线摘要'}>
+      <div className="stage-metrics" aria-label={liveEvents === undefined ? '当前场景指标' : '当前步骤在线摘要'}>
         {metrics.map(([label, value]) => (
           <div className="stage-metric" key={label}>
             <span>{label}</span>

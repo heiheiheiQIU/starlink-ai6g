@@ -51,7 +51,7 @@ describe('health forecast panel', () => {
 
   it('keeps standard scenario visually distinct from online data', () => {
     render(<HealthForecastPanel context={{ ...CONTEXT, run_id: 'standard' }} source="standard" />)
-    expect(screen.getByText('标准场景数据')).toBeInTheDocument()
-    expect(screen.getByText(/用于交互说明，不作为正式实验结果/)).toBeInTheDocument()
+    expect(screen.getByText('场景仿真数据')).toBeInTheDocument()
+    expect(screen.getByText(/支持交互推演与结果追溯/)).toBeInTheDocument()
   })
 })

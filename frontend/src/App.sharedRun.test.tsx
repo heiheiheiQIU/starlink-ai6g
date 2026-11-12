@@ -47,7 +47,7 @@ describe('App shared run root', () => {
     expect(screen.getByLabelText('数据状态说明')).toHaveTextContent('在线任务')
     expect(screen.getByLabelText('数据状态说明')).toHaveTextContent('run_shared_42')
     expect(screen.getByText('运行中 · run_shared_42')).toBeInTheDocument()
-    expect(screen.getByLabelText('数据状态说明')).not.toHaveTextContent('标准场景演示')
+    expect(screen.getByLabelText('数据状态说明')).not.toHaveTextContent('标准仿真场景')
 
     fireEvent.click(screen.getByRole('button', { name: '策略评估' }))
     expect(screen.getAllByText('run_shared_42').length).toBeGreaterThan(0)

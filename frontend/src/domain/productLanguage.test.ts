@@ -6,15 +6,21 @@ import { getPageLabel } from './navigation'
 describe('judge-facing product language', () => {
   it('presents every page source as a readable Chinese operational state', () => {
     expect(Object.values(PAGE_SOURCES).map(({ badge }) => badge)).toEqual([
-      '演示数据',
-      '演示数据',
-      '演示数据',
+      '场景仿真数据',
+      '场景仿真数据',
+      '场景仿真数据',
       '多源数据',
       '开发验证',
       '多源数据',
       '已核验资产',
     ])
     expect(Object.values(PAGE_SOURCES).every(({ badge }) => !/[A-Z-]{3,}/.test(badge))).toBe(true)
+  })
+
+  it('keeps internal fixture and review vocabulary out of visible source copy', () => {
+    const visibleCopy = JSON.stringify(Object.values(PAGE_SOURCES).map(({ badge, note }) => ({ badge, note })))
+    expect(visibleCopy).not.toMatch(/fixture|accepted_with_notes|H00|标准场景演示|演示数据/)
+    expect(visibleCopy).toMatch(/标准仿真场景/)
   })
 
   it('uses task-oriented page names instead of internal workbench language', () => {

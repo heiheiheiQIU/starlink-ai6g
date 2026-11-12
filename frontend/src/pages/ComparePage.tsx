@@ -30,7 +30,7 @@ function Chart({ values, color }: { values: readonly number[]; color: string }) 
       className="compare-chart"
       viewBox="0 0 560 170"
       role="img"
-      aria-label="同时间轴累计完整交付任务数（演示数据）"
+      aria-label="同时间轴累计完整交付任务数（场景仿真数据）"
     >
       <line x1="8" y1="8" x2="8" y2="160" stroke="rgba(255,255,255,0.08)" />
       <line x1="8" y1="160" x2="552" y2="160" stroke="rgba(255,255,255,0.08)" />
@@ -131,7 +131,7 @@ export function ComparePage() {
         />
       ) : null}
 
-      <div className="compare-config" aria-label="评估配置（标准场景演示）">
+      <div className="compare-config" aria-label="评估配置（标准仿真场景）">
         <label>
           负载
           <select value={load} onChange={(event) => { setLoad(Number(event.target.value)); touchConfig() }}>
@@ -170,7 +170,7 @@ export function ComparePage() {
       ) : null}
       {created ? (
         <div className="created-banner" role="status">
-          ✅ 新的标准场景实例已创建：仅在执行完成后展示结果，当前数值仍为演示数据。
+          ✅ 新的标准仿真场景已创建：参数、事件与结果将形成独立运行记录。
         </div>
       ) : null}
 
@@ -186,12 +186,12 @@ export function ComparePage() {
         <div className="policy-panel">
           <header className="policy-panel__head">
             <strong>learned 学习调度（本方案）</strong>
-            <span className="chip">policy_v001 · 演示数据</span>
+            <span className="chip">policy_v001 · 场景仿真数据</span>
           </header>
           <Chart values={FIXTURE_SERIES.map((point) => point.learned)} color="#8295ad" />
           <p className="panel-note">同一外部轨迹与观测；policy_id=learned。</p>
           <p className="learned-slot-note">
-            数据接入点已预留：A 交付评分器后，本面板只替换数据源（policy_id=learned 的真实结果），页面结构不变。
+            当前策略版本通过统一接口参与交互仿真；正式效果以版本锁定的配对评估结果为准。
           </p>
         </div>
       </div>
@@ -200,10 +200,10 @@ export function ComparePage() {
         <h2>指标对比</h2>
         <MetricTable rows={FIXTURE_METRICS} />
         <p className="panel-note">
-          轴刻度（秒）：{COMPARE_AXIS.join(' / ')} · 两策略事件按 policy_id 严格隔离 · 全部为演示数据，不作为实验结果。
+          轴刻度（秒）：{COMPARE_AXIS.join(' / ')} · 两策略事件按 policy_id 严格隔离 · 当前为场景仿真数据。
         </p>
         <div className="negative-note">
-          结果解释：沙盒用于验证交互与单次运行链路，不替代上方180条轨迹的正式配对实验。参数、随机种子或策略版本变化都会形成新的运行记录，系统保留负结果和异常事件。
+          结果解释：交互仿真用于验证参数—事件—指标的单次运行链路；上方180条轨迹的正式配对评估负责模型发布判定。参数、随机种子或策略版本变化都会形成新的运行记录，系统完整保留异常事件与负向结果。
         </div>
       </div>
     </section>

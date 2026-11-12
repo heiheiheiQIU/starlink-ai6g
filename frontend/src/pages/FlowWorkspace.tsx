@@ -60,7 +60,7 @@ export function FlowWorkspace() {
         <div className="flow-intro-actions">
           {autoMode ? <span className="auto-badge">AUTO · 3S</span> : null}
           <button className="auto-demo" type="button" disabled={controlledSession !== null} onClick={togglePlayback}>
-            {controlledSession ? '实时事件驱动' : autoMode ? '停止演示' : '自动演示'}
+            {controlledSession ? '实时事件驱动' : autoMode ? '停止推演' : '自动推演'}
           </button>
         <div className="mission-id">
           <span>MISSION</span>

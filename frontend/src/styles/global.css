@@ -2261,6 +2261,44 @@ body::before {
   font-size: 18px;
 }
 
+.formal-value-context {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0 0 14px;
+}
+
+.formal-value-context > div {
+  min-height: 86px;
+  padding: 12px 14px;
+  background: linear-gradient(145deg, rgba(50, 130, 151, 0.13), rgba(7, 23, 38, 0.32));
+  border: 1px solid rgba(103, 204, 220, 0.2);
+  border-radius: 11px;
+}
+
+.formal-value-context span,
+.formal-value-context strong,
+.formal-value-context small {
+  display: block;
+}
+
+.formal-value-context span {
+  color: #738fa6;
+  font-size: 12px;
+}
+
+.formal-value-context strong {
+  margin: 5px 0;
+  color: #dceaf4;
+  font-size: 15px;
+}
+
+.formal-value-context small {
+  color: #8ea7bb;
+  font-size: 12px;
+  line-height: 1.55;
+}
+
 .formal-comparison-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -3510,6 +3548,47 @@ body::before {
   margin-bottom: 18px;
 }
 
+.overview-capabilities {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.overview-capability {
+  position: relative;
+  min-height: 86px;
+  padding: 13px 14px 12px 44px;
+  background: linear-gradient(145deg, rgba(19, 49, 70, 0.9), rgba(10, 27, 43, 0.86));
+  border: 1px solid rgba(103, 204, 220, 0.2);
+  border-radius: 12px;
+}
+
+.overview-capability > span {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  color: #67ccdc;
+  font: 700 12px/1 ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+
+.overview-capability strong,
+.overview-capability small {
+  display: block;
+}
+
+.overview-capability strong {
+  color: #dceaf4;
+  font-size: 14px;
+}
+
+.overview-capability small {
+  margin-top: 7px;
+  color: #819aad;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
 .chain-panel {
   padding: 20px;
   background: #0b1929;
@@ -3700,8 +3779,14 @@ body::before {
   }
 
   .formal-progress,
-  .formal-provenance {
+  .formal-provenance,
+  .formal-value-context {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+
+  .overview-capabilities {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
@@ -3731,6 +3816,8 @@ body::before {
   .assistant-context,
   .formal-progress,
   .formal-provenance,
+  .formal-value-context,
+  .overview-capabilities,
   .formal-comparison__summary {
     grid-template-columns: 1fr;
   }

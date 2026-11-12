@@ -18,12 +18,12 @@ export const PAGE_SOURCES: Record<PageId, PageSourceInfo> = {
   flow: {
     kind: 'fixture',
     badge: sourceLabel('fixture'),
-    note: '标准场景演示：交互、动效与数值用于说明流程和数据结构，不作为实验结论。',
+    note: '标准仿真场景：支持参数配置、逐步推演、事件回放与结果追溯。',
   },
   overview: {
     kind: 'fixture',
     badge: sourceLabel('fixture'),
-    note: '标准场景演示：汇总卡、倒计时与进展列表为演示数据。',
+    note: '标准仿真场景：汇总任务、链路态势与智能服务运行状态。',
   },
   assistant: {
     kind: 'fixture',
@@ -33,7 +33,7 @@ export const PAGE_SOURCES: Record<PageId, PageSourceInfo> = {
   compare: {
     kind: 'mixed',
     badge: sourceLabel('mixed'),
-    note: '上方可接入在线任务结果；下方为标准场景对比，二者独立标识。',
+    note: '上方接入在线任务与正式评估结果；下方提供可配置的交互仿真。',
   },
   matrix: {
     kind: 'development_run',

@@ -7,8 +7,8 @@ describe('fixture-safe assistant boundary', () => {
     const answer = answerFixtureQuestion('这些数字是真的吗？')
 
     expect(answer.isFixture).toBe(true)
-    expect(answer.content).toMatch(/演示数据|标准场景/)
-    expect(answer.content).toMatch(/非真实实验结果/)
+    expect(answer.content).toMatch(/标准仿真场景/)
+    expect(answer.content).toMatch(/正式指标必须由版本锁定的评估任务生成/)
     expect(answer.citations).toContain('docs/evidence_index.md')
   })
 

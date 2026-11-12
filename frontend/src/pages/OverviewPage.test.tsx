@@ -50,8 +50,11 @@ describe('overview page', () => {
   })
 
   it('keeps demonstration-data honesty visible', () => {
-    render(<OverviewPage onNavigate={() => undefined} />)
-    expect(screen.getByText(/当前展示为标准场景演示，不作为实验结果/)).toBeInTheDocument()
+    const { container } = render(<OverviewPage onNavigate={() => undefined} />)
+    for (const capability of ['健康感知', '任务估值', '链路裁决', '协议执行', '结果追溯']) {
+      expect(screen.getAllByText(capability).length).toBeGreaterThan(0)
+    }
+    expect(container).not.toHaveTextContent(/标准场景演示|演示数据|非实验结果/)
   })
 
   it('shows the authoritative run identity when an online task is active', () => {

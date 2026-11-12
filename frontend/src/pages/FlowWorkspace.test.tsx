@@ -10,7 +10,7 @@ describe('six-step operations stage', () => {
     render(<FlowWorkspace />)
 
     const status = screen.getByRole('region', { name: '工程运行状态' })
-    expect(status).toHaveTextContent('标准场景演示')
+    expect(status).toHaveTextContent('标准仿真场景')
     expect(status).toHaveTextContent('01 / 06')
     expect(screen.getByTestId('runtime-pulse')).toHaveAttribute('data-phase', 'queued')
 
@@ -48,7 +48,7 @@ describe('six-step operations stage', () => {
 
     expect(screen.getAllByText('events.jsonl').length).toBeGreaterThan(0)
     expect(screen.getByLabelText('工程数据预览')).toBeInTheDocument()
-    expect(screen.getAllByText(/标准场景演示/).length).toBeGreaterThan(0)
+    expect(screen.getAllByText(/标准仿真场景/).length).toBeGreaterThan(0)
   })
 
   it('keeps the approved live interactions and automatic demo controls', async () => {
@@ -59,8 +59,8 @@ describe('six-step operations stage', () => {
     await user.click(screen.getByRole('button', { name: '添加异常摘要' }))
     expect(screen.getByText('队列任务 04')).toBeInTheDocument()
 
-    await user.click(screen.getByRole('button', { name: '自动演示' }))
-    expect(screen.getByRole('button', { name: '停止演示' })).toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: '自动推演' }))
+    expect(screen.getByRole('button', { name: '停止推演' })).toBeInTheDocument()
     expect(screen.getByText('AUTO · 3S')).toBeInTheDocument()
 
     await user.click(
@@ -75,7 +75,7 @@ describe('six-step operations stage', () => {
     render(<FlowWorkspace />)
 
     expect(screen.queryByTestId('demo-spotlight')).not.toBeInTheDocument()
-    await user.click(screen.getByRole('button', { name: '自动演示' }))
+    await user.click(screen.getByRole('button', { name: '自动推演' }))
 
     const narration = screen.getByRole('dialog', { name: '演示旁白' })
     expect(narration).toHaveTextContent('任务进入星上队列')
@@ -84,7 +84,7 @@ describe('six-step operations stage', () => {
     await user.click(screen.getByRole('button', { name: '下一步' }))
     expect(screen.getByRole('dialog', { name: '演示旁白' })).toHaveTextContent('预测未来可见窗口')
 
-    await user.click(screen.getByRole('button', { name: '停止演示' }))
+    await user.click(screen.getByRole('button', { name: '停止推演' }))
     expect(screen.queryByTestId('demo-spotlight')).not.toBeInTheDocument()
   })
 

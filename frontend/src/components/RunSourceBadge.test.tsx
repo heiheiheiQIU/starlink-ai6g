@@ -41,8 +41,8 @@ describe('RunSourceBadge', () => {
     const storage = fakeStorage()
     render(<RunSourceBadge api={spyApi()} storage={storage} />)
 
-    expect(screen.getByRole('status')).toHaveTextContent('演示数据模式')
-    expect(screen.getByText(/标准场景演示，不作为在线任务结果/)).toBeInTheDocument()
+    expect(screen.getByRole('status')).toHaveTextContent('场景仿真数据')
+    expect(screen.getByText(/标准仿真场景；连接任务服务后可切换为在线任务执行/)).toBeInTheDocument()
   })
 
   it('resumes a manually entered run id', async () => {

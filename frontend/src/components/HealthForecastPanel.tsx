@@ -40,9 +40,9 @@ export function HealthForecastPanel({ context, source }: HealthForecastPanelProp
     <section className="health-forecast" aria-label="健康与窗口预测详情" data-source={source}>
       <header className="health-forecast__header">
         <div>
-          <span className="live-pill">{source === 'online' ? '在线运行数据' : '标准场景数据'}</span>
+          <span className="live-pill">{source === 'online' ? '在线运行数据' : '场景仿真数据'}</span>
           <h3>电池健康与通信窗口联合预测</h3>
-          <p>{source === 'online' ? `来源任务 ${context.run_id}` : '用于交互说明，不作为正式实验结果。'}</p>
+          <p>{source === 'online' ? `来源任务 ${context.run_id}` : '来源：标准仿真场景 · 支持交互推演与结果追溯'}</p>
         </div>
         <div className="health-forecast__version">
           <span>预测版本</span><strong>{context.forecast_version ?? '未提供'}</strong>

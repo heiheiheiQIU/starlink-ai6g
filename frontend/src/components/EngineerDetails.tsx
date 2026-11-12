@@ -42,13 +42,13 @@ export function EngineerDetails({ step }: EngineerDetailsProps) {
             </div>
             <div>
               <dt>数据级别</dt>
-              <dd>标准场景演示 · 非实验结果</dd>
+              <dd>标准仿真场景 · 场景仿真数据</dd>
             </div>
           </dl>
           <div className="contract-preview" aria-label="工程数据预览">
             <span>{'{'}</span>
             <code>"schema_version": "h00.v1"</code>
-            <code>"source_kind": "synthetic_fixture"</code>
+            <code>"source_kind": "scenario_simulation"</code>
             <code>"artifact": "{step.artifact}"</code>
             <span>{'}'}</span>
           </div>

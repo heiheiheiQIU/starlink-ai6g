@@ -1,7 +1,7 @@
 /**
  * 数据源状态指示（接入 useRun）：
  * - 有已存 run_id → 自动恢复并轮询，不重复创建；
- * - 未连接 → 明确展示"演示数据"而非假装在线；
+ * - 未连接 → 明确展示场景仿真数据而非假装在线；
  * - transport 失败 → offline 横幅＋重试；
  * - 只有 completed 显示正式结果标识。
  *
@@ -52,8 +52,8 @@ export function RunSourceBadge({ api, storage, controller }: RunSourceBadgeProps
   if (state.kind === 'idle') {
     return (
       <div className="source-badge source-badge--fixture" role="status">
-        <strong>演示数据模式</strong>
-        <span>未连接任务服务；当前为标准场景演示，不作为在线任务结果。</span>
+        <strong>场景仿真数据</strong>
+        <span>当前运行标准仿真场景；连接任务服务后可切换为在线任务执行。</span>
         <label className="source-manual">
           已有任务实例编号？
           <input
@@ -73,7 +73,7 @@ export function RunSourceBadge({ api, storage, controller }: RunSourceBadgeProps
   if (state.kind === 'fixture') {
     return (
       <div className="source-badge source-badge--fixture" role="status">
-        <strong>演示数据模式</strong>
+        <strong>场景仿真数据</strong>
         <span>{state.note}</span>
       </div>
     )

@@ -12,7 +12,7 @@ import type { RunResult } from '../types/contracts'
 function completedMetrics(result: RunResult): string {
   const learned = result.by_policy.find((policy) => policy.policy_id === 'learned')
   if (learned?.weighted_on_time_rate === null || learned?.weighted_on_time_rate === undefined) {
-    return '—（演示数据）'
+    return '—（场景仿真数据）'
   }
   return `${(learned.weighted_on_time_rate * 100).toFixed(1)}%（示例值）`
 }
@@ -133,7 +133,7 @@ function EvidenceContent({ run }: { run: RunController }) {
       {realEvents ? <EventStreamCard runId={realEvents.runId} events={realEvents.events} /> : null}
 
       <div className="console-card">
-        <h2>任务实例列表（演示数据 · 状态说明）</h2>
+        <h2>任务实例列表（场景仿真数据）</h2>
         <p className="panel-note" style={{ marginBottom: 10 }}>
           下表仅说明任务状态与交互（示例配置指纹：{FIXTURE_HASH}）；在线任务指标见上方“在线任务结果”。
         </p>

@@ -15,8 +15,8 @@ describe('v4 application shell', () => {
     expect(
       screen.getByRole('heading', { name: '任务决策', level: 1 }),
     ).toBeInTheDocument()
-    expect(screen.getByText('演示数据')).toBeInTheDocument()
-    expect(screen.getByText(/不作为实验结论/)).toBeInTheDocument()
+    expect(screen.getByText('场景仿真数据')).toBeInTheDocument()
+    expect(screen.getByText(/支持参数配置、逐步推演、事件回放与结果追溯/)).toBeInTheDocument()
     expect(screen.getByText('工程控制台')).toBeInTheDocument()
     expect(screen.getByText('数据源、连接与结果来源逐页可追溯')).toBeInTheDocument()
     expect(container).not.toHaveTextContent(/H00|fixture only|运行服务已连接/)
@@ -32,7 +32,7 @@ describe('v4 application shell', () => {
       screen.getByRole('heading', { name: '智能研判', level: 1 }),
     ).toBeInTheDocument()
     expect(assistantEntry).toHaveAttribute('aria-current', 'page')
-    expect(screen.getByText('演示数据')).toBeInTheDocument()
+    expect(screen.getByText('场景仿真数据')).toBeInTheDocument()
     expect(screen.getByText(/回答仅引用已建立索引的项目资料/)).toBeInTheDocument()
   })
 })

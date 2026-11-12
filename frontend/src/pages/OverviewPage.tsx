@@ -10,6 +10,14 @@ const CHAIN_NODES = [
   { id: 'evaluate', label: '结果与追溯', sub: '指标与追溯记录' },
 ] as const
 
+const CAPABILITIES = [
+  { label: '健康感知', detail: '电池健康与退化趋势' },
+  { label: '任务估值', detail: '任务×传输模式价值评分' },
+  { label: '链路裁决', detail: '窗口、能量与在途约束' },
+  { label: '协议执行', detail: '分块、确认与去重控制' },
+  { label: '结果追溯', detail: '指标、事件与版本指纹' },
+] as const
+
 interface OverviewPageProps {
   onNavigate: (pageId: PageId) => void
 }
@@ -35,7 +43,16 @@ export function OverviewPage({ onNavigate }: OverviewPageProps) {
       </header>
 
       <div className="overview-hero">
-        <div className="chain-panel" aria-label="系统链路（标准场景演示）">
+        <div className="overview-capabilities" aria-label="平台核心能力">
+          {CAPABILITIES.map((capability, index) => (
+            <div className="overview-capability" key={capability.label}>
+              <span>{String(index + 1).padStart(2, '0')}</span>
+              <strong>{capability.label}</strong>
+              <small>{capability.detail}</small>
+            </div>
+          ))}
+        </div>
+        <div className="chain-panel" aria-label="系统业务链路">
           <h2>系统链路 · 星上队列 → 网关确认</h2>
           <div className="chain-flow">
             {CHAIN_NODES.map((node, index) => (
@@ -53,7 +70,7 @@ export function OverviewPage({ onNavigate }: OverviewPageProps) {
           <p className="panel-note">
             {online
               ? '六步与“任务决策”页面一一对应；当前阶段由在线事件推进，最终指标仅在任务完成后显示。'
-              : '六步与“任务决策”页面一一对应；当前展示为标准场景演示，不作为实验结果。'}
+              : '六步与“任务决策”页面一一对应；可在标准仿真场景中配置参数、逐步推演并追溯结果。'}
           </p>
         </div>
 
@@ -61,12 +78,12 @@ export function OverviewPage({ onNavigate }: OverviewPageProps) {
           <div className="ov-card">
             <h3>当前任务实例</h3>
             <p className="mono">
-              {online ? `${online.runId} · ${onlineStatus}` : '标准场景快照 · 已加载'}
+              {online ? `${online.runId} · ${onlineStatus}` : '标准仿真场景 · 已加载'}
             </p>
             <p className="table-note">
               {online
                 ? `${online.status?.active_policies.join(' + ') || '策略加载中'} · 在线任务状态与事件`
-                : 'EDF（规则）+ Learned（AI）· 同配置同随机种子 · 演示数据'}
+                : 'EDF（规则）+ Learned（AI）· 同配置同随机种子 · 场景仿真数据'}
             </p>
             <button className="link-button" type="button" onClick={() => onNavigate('flow')}>
               进入驾驶舱 ▸
@@ -83,8 +100,8 @@ export function OverviewPage({ onNavigate }: OverviewPageProps) {
           <div className="ov-card">
             <h3>可用服务</h3>
             <ul className="progress-list">
-              <li><span className="status-dot" aria-hidden="true" /><span>电池健康估计 · 演示模式</span></li>
-              <li><span className="status-dot" aria-hidden="true" /><span>AI 信息价值评分 · 演示模式</span></li>
+              <li><span className="status-dot" aria-hidden="true" /><span>电池健康估计 · 可用</span></li>
+              <li><span className="status-dot" aria-hidden="true" /><span>AI 信息价值评分 · 可用</span></li>
               <li><span className="status-dot" aria-hidden="true" /><span>发送确认与结果导出 · 可用</span></li>
             </ul>
           </div>

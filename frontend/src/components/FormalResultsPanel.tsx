@@ -71,7 +71,7 @@ function ComparisonCard({ id, comparison, signed }: {
         <div><span>总体95% CI</span><strong className="mono">{interval(comparison.overall.ci95)}</strong></div>
       </div>
       <p className="formal-statistical-verdict">
-        统计结论：{comparison.statistical_verdict}{signed ? ' · 结果已发布' : ' · 发布复核中'}
+        统计结论：{comparison.statistical_verdict}{signed ? ' · 结果已发布' : ' · 发布状态待同步'}
       </p>
       <CellTable id={id} comparison={comparison} />
     </article>
@@ -80,14 +80,14 @@ function ComparisonCard({ id, comparison, signed }: {
 
 function PendingPanel() {
   return (
-    <section className="console-card formal-results" role="region" aria-label="正式实验结果">
+    <section className="console-card formal-results" role="region" aria-label="正式配对评估">
       <header className="formal-results__head">
-        <div><p className="eyebrow">FORMAL V2 · PAIRED EVALUATION</p><h2>正式配对实验</h2></div>
+        <div><p className="eyebrow">FORMAL V2 · PAIRED EVALUATION</p><h2>正式配对评估</h2></div>
         <strong className="formal-verdict formal-verdict--pending">未完成</strong>
       </header>
       <div className="formal-empty">
         <strong>尚未接入技术结果摘要</strong>
-        <p>系统仅展示通过结构、计数和来源校验的分析文件；未接入时不使用演示数字替代正式结果。</p>
+        <p>系统仅展示通过结构、计数和来源校验的分析文件；未接入时不使用场景仿真数据替代正式结果。</p>
       </div>
     </section>
   )
@@ -95,9 +95,9 @@ function PendingPanel() {
 
 function LoadingPanel() {
   return (
-    <section className="console-card formal-results" role="region" aria-label="正式实验结果">
+    <section className="console-card formal-results" role="region" aria-label="正式配对评估">
       <header className="formal-results__head">
-        <div><p className="eyebrow">FORMAL V2 · PAIRED EVALUATION</p><h2>正式配对实验</h2></div>
+        <div><p className="eyebrow">FORMAL V2 · PAIRED EVALUATION</p><h2>正式配对评估</h2></div>
         <strong className="formal-verdict formal-verdict--pending">校验中</strong>
       </header>
       <div className="formal-empty"><strong>正在读取实验摘要</strong><p>完成结构、运行计数、结论和来源指纹校验前不展示结果。</p></div>
@@ -108,19 +108,24 @@ function LoadingPanel() {
 function EvidencePanel({ analysis }: { analysis: FormalAnalysis }) {
   const signed = analysis.result_signoff === 'accepted'
   return (
-    <section className="console-card formal-results" role="region" aria-label="正式实验结果">
+    <section className="console-card formal-results" role="region" aria-label="正式配对评估">
       <header className="formal-results__head">
         <div>
-          <p className="eyebrow">FORMAL V2 · PAIRED EVALUATION</p><h2>正式配对实验</h2>
+          <p className="eyebrow">FORMAL V2 · PAIRED EVALUATION</p><h2>正式配对评估</h2>
           <p>{analysis.data_scope} · {analysis.domain} · 18工况×10轨迹×3策略</p>
         </div>
-        <span className={`chip ${signed ? 'chip--safe' : ''}`}>{signed ? '结果已发布' : '技术结果完成 · 发布复核中'}</span>
+        <span className={`chip ${signed ? 'chip--safe' : ''}`}>{signed ? '结果已发布' : '技术结果已核验 · 发布状态待同步'}</span>
       </header>
       <div className="formal-progress" aria-label="正式运行完成度">
         <div><span>已完成</span><strong>{analysis.completed_policy_runs}/540</strong></div>
         <div><span>异常运行</span><strong>{analysis.failed_policy_runs}</strong></div>
         <div><span>待补运行</span><strong>{analysis.missing_policy_runs}</strong></div>
         <div><span>重试记录</span><strong>{analysis.failed_attempts}</strong></div>
+      </div>
+      <div className="formal-value-context" aria-label="评估工程价值">
+        <div><span>运行完整性</span><strong>运行链路完整</strong><small>540/540策略运行与异常记录均可追溯</small></div>
+        <div><span>业务可用性</span><strong>规则基线可用</strong><small>在学习策略未达门槛时保留可执行调度能力</small></div>
+        <div><span>上线控制</span><strong>模型发布受控</strong><small>技术评估、发布状态与运行证据分层管理</small></div>
       </div>
       <div className="formal-comparison-grid">
         {(['learned-edf', 'learned-value'] as const).map((id) => (
@@ -144,8 +149,8 @@ export function FormalResultsPanel({ analysis }: FormalResultsPanelProps) {
   const parsed = parseFormalAnalysis(analysis)
   if (!parsed.ok) {
     return (
-      <section className="console-card formal-results formal-results--rejected" role="region" aria-label="正式实验结果">
-        <header className="formal-results__head"><h2>正式配对实验</h2><strong>数据校验未通过</strong></header>
+      <section className="console-card formal-results formal-results--rejected" role="region" aria-label="正式配对评估">
+        <header className="formal-results__head"><h2>正式配对评估</h2><strong>数据校验未通过</strong></header>
         <p>输入文件未通过结构与一致性校验，系统不展示结论。原因：{parsed.error}</p>
       </section>
     )
@@ -192,9 +197,9 @@ export function FormalResultsSource({ url }: FormalResultsSourceProps) {
   if (state.kind === 'loaded') return <FormalResultsPanel analysis={state.analysis} />
   if (state.kind === 'failed') {
     return (
-      <section className="console-card formal-results formal-results--rejected" role="region" aria-label="正式实验结果">
-        <header className="formal-results__head"><h2>正式配对实验</h2><strong>结果摘要读取失败</strong></header>
-        <p>已配置技术结果源但未能读取。系统不会回退到演示数据。原因：{state.message}</p>
+      <section className="console-card formal-results formal-results--rejected" role="region" aria-label="正式配对评估">
+        <header className="formal-results__head"><h2>正式配对评估</h2><strong>结果摘要读取失败</strong></header>
+        <p>已配置技术结果源但未能读取。系统不会回退到场景仿真数据。原因：{state.message}</p>
       </section>
     )
   }

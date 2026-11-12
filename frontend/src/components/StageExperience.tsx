@@ -125,12 +125,12 @@ export function StageExperience({ stepId, tasks, onTasksChange }: StageExperienc
           <span className="chip">健康下界 / SOC / 容量</span>
           <span className="chip">下一窗口速率与丢失</span>
           <span className="chip">期限 · 剩余字节 · 优先级</span>
-          <small>23 维公开特征已编码（演示数据输入）</small>
+          <small>23 维公开特征已编码（场景仿真输入）</small>
         </div>
         <button className="experience-primary" type="button" onClick={() => setScored(true)}>运行 AI 评分</button>
         {scored ? (
           <>
-            <div className="score-candidates" aria-label="候选评分（演示数据）">
+            <div className="score-candidates" aria-label="候选评分（场景仿真数据）">
               {['robust', 'fast', 'idle'].map((mode) => (
                 <span key={mode} className="mono">
                   {mode}：{table.scores[mode].toFixed(3)}
@@ -257,7 +257,7 @@ export function StageExperience({ stepId, tasks, onTasksChange }: StageExperienc
           <button type="button" key={label}><span>{label}</span><strong>{generated ? ['等待在线任务结果', '等待在线任务结果', '等待在线任务结果'][index] : '—'}</strong></button>
         ))}
       </div>
-      <svg className="evidence-chart" viewBox="0 0 620 130" role="img" aria-label="指标曲线演示数据">
+      <svg className="evidence-chart" viewBox="0 0 620 130" role="img" aria-label="场景仿真指标曲线">
         <path d="M20 108 L120 90 L220 96 L320 62 L420 70 L520 34 L600 42" />
         <path d="M20 112 L120 104 L220 82 L320 88 L420 54 L520 60 L600 28" />
       </svg>

@@ -1,8 +1,8 @@
 import type { DataSourceKind } from './dataSource'
 
 export const PRODUCT_TERMS = {
-  demoScenario: '标准场景演示',
-  demoData: '演示数据',
+  demoScenario: '标准仿真场景',
+  demoData: '场景仿真数据',
   taskInstance: '任务实例',
   safetyDecision: '安全约束决策',
   optimalLabel: '最优决策标注',

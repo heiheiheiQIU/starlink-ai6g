@@ -36,7 +36,7 @@ describe('formal results panel', () => {
 
   it('shows only a pending publication state when no technical summary is connected', () => {
     render(<FormalResultsPanel />)
-    const panel = screen.getByRole('region', { name: '正式实验结果' })
+    const panel = screen.getByRole('region', { name: '正式配对评估' })
     expect(within(panel).getByText('未完成')).toBeInTheDocument()
     expect(within(panel).getByText(/尚未接入技术结果摘要/)).toBeInTheDocument()
     expect(within(panel).queryByText(/58\.3%/)).not.toBeInTheDocument()
@@ -52,7 +52,7 @@ describe('formal results panel', () => {
     const card = screen.getByTestId('formal-learned-edf')
     expect(within(card).getByText('未完成')).toBeInTheDocument()
     expect(within(card).getByText(/统计结论：胜/)).toBeInTheDocument()
-    expect(within(card).getByText(/发布复核中/)).toBeInTheDocument()
+    expect(within(card).getByText(/发布状态待同步/)).toBeInTheDocument()
     expect(within(card).queryByText(/正式胜/)).not.toBeInTheDocument()
   })
 
@@ -87,9 +87,11 @@ describe('formal results panel', () => {
     summary.comparisons['learned-edf'].formal_verdict = '未完成'
     summary.comparisons['learned-edf'].overall = { mean_delta: -0.4654, ci95: [-0.4942, -0.4359], aggregation: 'equal_cell_weight' }
     render(<FormalResultsPanel analysis={summary} />)
-    expect(screen.getByText('技术结果完成 · 发布复核中')).toBeInTheDocument()
+    expect(screen.getByText('技术结果已核验 · 发布状态待同步')).toBeInTheDocument()
     expect(screen.getByText('540/540')).toBeInTheDocument()
-    expect(screen.getAllByText(/统计结论：负 · 发布复核中/)).toHaveLength(2)
+    expect(screen.getByText('运行链路完整')).toBeInTheDocument()
+    expect(screen.getByText('规则基线可用')).toBeInTheDocument()
+    expect(screen.getAllByText(/统计结论：负 · 发布状态待同步/)).toHaveLength(2)
   })
 
   it('rejects a configured source that cannot be read', async () => {
