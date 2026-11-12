@@ -10,19 +10,26 @@ from pydantic import ValidationError
 from starlette.exceptions import HTTPException
 
 from backend.contracts import RunRequest, RunResult
+from backend.assistant.contracts import AssistantChatRequest
+from backend.assistant.service import AssistantService
 from .service import RunService, ServiceError, checked_file
 from .worker import execute_run
 
 
-def create_app(root=None,*,worker=execute_run,timeout_s=120.0):
-    service=RunService(root or Path(__file__).resolve().parents[2]/'runs/api',worker=worker,timeout_s=timeout_s)
+def create_app(root=None,*,worker=execute_run,timeout_s=120.0,assistant_service=None):
+    repo_root=Path(__file__).resolve().parents[2]
+    run_root=Path(root or repo_root/'runs/api')
+    service=RunService(run_root,worker=worker,timeout_s=timeout_s)
+    assistant=assistant_service or AssistantService.create_default(
+        repo_root=repo_root, db_path=run_root/'assistant'/'knowledge.sqlite3')
     @asynccontextmanager
     async def lifespan(app):
         service.start()
         try: yield
         finally: service.close()
-    app=FastAPI(title='閺勭喎婀撮弲楦跨殶 deterministic rule API',lifespan=lifespan)
+    app=FastAPI(title='星地智调运行与智能研判 API',lifespan=lifespan)
     app.state.service=service
+    app.state.assistant=assistant
 
     @app.exception_handler(ServiceError)
     async def service_error(request,error): return JSONResponse(status_code=error.status,content=error.body)
@@ -63,6 +70,16 @@ def create_app(root=None,*,worker=execute_run,timeout_s=120.0):
         except (OSError,ValueError) as error:
             raise ServiceError(500,'INTERNAL_RUN_ERROR','Export artifact is unavailable') from error
         return Response(data,media_type='application/zip',headers={'Content-Disposition':f'attachment; filename="{identity}.zip"'})
+
+    @app.get('/assistant/status')
+    def assistant_status(): return assistant.status()
+
+    @app.get('/assistant/knowledge')
+    def assistant_knowledge(): return assistant.knowledge()
+
+    @app.post('/assistant/chat')
+    def assistant_chat(payload:AssistantChatRequest):
+        return assistant.chat(payload.question,payload.run_id)
     return app
 
 
