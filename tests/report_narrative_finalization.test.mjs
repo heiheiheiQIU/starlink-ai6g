@@ -22,6 +22,16 @@ test('introduction defines the value chain before the model boundary', () => {
   assert.match(introduction, /域外|上线校验|适用边界/);
 });
 
+test('scene summary is a standalone 300 to 500 character official-template section', () => {
+  const summary = between('### （六）场景摘要', '## 二、场景需求分析');
+  const chineseCharacters = summary.match(/[\u3400-\u9fff]/g)?.length ?? 0;
+  assert.ok(chineseCharacters >= 300 && chineseCharacters <= 500, `scene summary has ${chineseCharacters} Chinese characters`);
+  assert.doesNotMatch(summary, /见上文|同作品简介|参见作品简介/);
+  for (const phrase of ['真实业务', 'AI', '6G', '约束解码', '工程平台', '540/540', '适用边界']) {
+    assert.match(summary, new RegExp(phrase), `scene summary missing ${phrase}`);
+  }
+});
+
 test('background explains six causal layers instead of relying on policy slogans', () => {
   const background = between('### （二）场景背景与业务需求来源', '### （三）场景要素与角色');
   for (const label of [

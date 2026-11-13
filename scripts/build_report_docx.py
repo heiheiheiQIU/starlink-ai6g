@@ -7,12 +7,13 @@ import shutil
 import subprocess
 import sys
 import json
+import os
 import tempfile
 from pathlib import Path
 
 import docx
 from docx.enum.table import WD_CELL_VERTICAL_ALIGNMENT, WD_TABLE_ALIGNMENT
-from docx.enum.text import WD_ALIGN_PARAGRAPH, WD_TAB_ALIGNMENT
+from docx.enum.text import WD_ALIGN_PARAGRAPH, WD_BREAK, WD_TAB_ALIGNMENT
 from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 from docx.shared import Cm, Pt, RGBColor
@@ -34,6 +35,9 @@ CLAIM_TOKEN = re.compile(r"\{\{(claim-[\w-]+)\}\}")
 
 def resolve_pandoc() -> Path:
     candidates: list[Path] = []
+    configured = os.environ.get("PANDOC_PATH")
+    if configured:
+        candidates.append(Path(configured))
     discovered = shutil.which("pandoc")
     if discovered:
         candidates.append(Path(discovered))
@@ -98,9 +102,9 @@ def configure_reference_document(document: docx.Document) -> None:
     styles = document.styles
     normal = styles["Normal"]
     _set_font(normal, "宋体", 12)
-    normal.paragraph_format.line_spacing = 1.0
+    normal.paragraph_format.line_spacing = 1.15
     normal.paragraph_format.space_before = Pt(0)
-    normal.paragraph_format.space_after = Pt(0)
+    normal.paragraph_format.space_after = Pt(4)
     normal.paragraph_format.widow_control = True
     _set_first_line_chars(normal, 2)
 
@@ -130,7 +134,8 @@ def configure_reference_document(document: docx.Document) -> None:
             styles[name].font.italic = False
             styles[name].font.bold = False
             styles[name].paragraph_format.line_spacing = 1.0
-            styles[name].paragraph_format.space_after = Pt(3)
+            styles[name].paragraph_format.space_before = Pt(6)
+            styles[name].paragraph_format.space_after = Pt(6)
             _set_first_line_chars(styles[name], 0)
 
     if "Table" in [style.name for style in styles]:
@@ -492,11 +497,32 @@ def replace_semantic_references(
 
 
 def _add_page_numbers(document) -> None:
-    for section in document.sections:
+    for index, section in enumerate(document.sections):
+        if index == 0:
+            section.different_first_page_header_footer = True
+            first_paragraph = section.first_page_footer.paragraphs[0]
+            first_paragraph.clear()
         paragraph = section.footer.paragraphs[0]
         paragraph.alignment = WD_ALIGN_PARAGRAPH.CENTER
         paragraph.clear()
         _append_field(paragraph, "PAGE", "1")
+
+
+def compact_final_reproduction_note(document) -> None:
+    """Keep the short reproduction boundary note with Appendix B instead of orphaning it."""
+    marker = "模型包manifest"
+    paragraph = next(
+        (item for item in reversed(document.paragraphs) if item.text.strip().startswith(marker)),
+        None,
+    )
+    if paragraph is None:
+        return
+    paragraph.paragraph_format.first_line_indent = None
+    paragraph.paragraph_format.line_spacing = 1.0
+    paragraph.paragraph_format.space_before = Pt(2)
+    paragraph.paragraph_format.space_after = Pt(0)
+    for run in paragraph.runs:
+        run.font.size = Pt(10.5)
 
 
 def _request_field_update(document) -> None:
@@ -508,9 +534,55 @@ def _request_field_update(document) -> None:
     update.set(qn("w:val"), "true")
 
 
+def insert_report_front_matter(document) -> None:
+    """Convert the Markdown title into a cover and insert a live Word TOC."""
+    title = next((paragraph for paragraph in document.paragraphs if paragraph.text.strip()), None)
+    if title is None:
+        raise ValueError("report has no title paragraph")
+    title.style = "Title"
+    title.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    title.paragraph_format.space_before = Pt(90)
+    title.paragraph_format.space_after = Pt(30)
+
+    body_heading = next(
+        (paragraph for paragraph in document.paragraphs if paragraph.text.strip() == "作品简介"),
+        None,
+    )
+    if body_heading is None:
+        raise ValueError("report has no 作品简介 heading")
+
+    for paragraph in document.paragraphs:
+        if paragraph is body_heading:
+            break
+        if paragraph is not title and paragraph.text.strip():
+            paragraph.alignment = WD_ALIGN_PARAGRAPH.CENTER
+            paragraph.paragraph_format.first_line_indent = None
+            paragraph.paragraph_format.space_after = Pt(12)
+
+    cover_break = body_heading.insert_paragraph_before()
+    cover_break.add_run().add_break(WD_BREAK.PAGE)
+
+    toc_title = body_heading.insert_paragraph_before("目录")
+    toc_title.style = "Title"
+    toc_title.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    toc_title.paragraph_format.space_before = Pt(0)
+    toc_title.paragraph_format.space_after = Pt(18)
+    for run in toc_title.runs:
+        run.font.size = Pt(18)
+
+    toc = body_heading.insert_paragraph_before()
+    toc.paragraph_format.first_line_indent = None
+    toc.paragraph_format.line_spacing = 1.3
+    _append_field(toc, 'TOC \\o "1-3" \\h \\z \\u', "目录将在打开文档时自动更新")
+
+    toc_break = body_heading.insert_paragraph_before()
+    toc_break.add_run().add_break(WD_BREAK.PAGE)
+
+
 def postprocess(out: Path, source: Path) -> None:
     document = docx.Document(str(out))
     configure_reference_document(document)
+    insert_report_front_matter(document)
     table_labels = extract_table_labels(source)
     appendix_table_labels = extract_appendix_table_labels(source.read_text(encoding="utf-8"))
     table_bookmark_map: dict[str, str] = {}
@@ -577,6 +649,7 @@ def postprocess(out: Path, source: Path) -> None:
             for run in paragraph.runs:
                 run.font.size = Pt(10.5)
 
+    compact_final_reproduction_note(document)
     _add_page_numbers(document)
     _request_field_update(document)
     document.save(str(out))
