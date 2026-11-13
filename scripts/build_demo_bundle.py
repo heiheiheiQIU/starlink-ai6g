@@ -1,5 +1,6 @@
 """Package committed runtime source, a freshly built frontend and offline wheels."""
 import argparse
+import ast
 import hashlib
 import json
 from pathlib import Path
@@ -7,13 +8,19 @@ import shutil
 import subprocess
 import zipfile
 
-from backend.assistant.sources import SOURCE_SPECS
-
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def reviewed_knowledge_sources():
+    tree = ast.parse((ROOT/'backend/assistant/sources.py').read_text(encoding='utf-8'))
+    for node in tree.body:
+        if isinstance(node, ast.AnnAssign) and getattr(node.target, 'id', None) == 'SOURCE_SPECS':
+            return tuple(ast.literal_eval(node.value))
+    raise ValueError('backend.assistant.sources.SOURCE_SPECS not found')
+
+
 def runtime_paths(tracked):
-    knowledge_sources = {relative for relative, _collection in SOURCE_SPECS}
+    knowledge_sources = {relative for relative, _collection in reviewed_knowledge_sources()}
     return [p for p in tracked if p.startswith(('backend/','configs/','artifacts/','scripts/'))
             or p in {'training/__init__.py','training/policy_features.py'}
             or p in knowledge_sources]
