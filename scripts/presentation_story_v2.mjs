@@ -109,7 +109,7 @@ export const MAIN_SLIDES = Object.freeze([
     sourceNote: '工程证据：错误边界测试、真实失败案例、fallback_reason与violation事件。',
   },
   {
-    id: 'S9', section: '03 工程平台', layout: 'product-evidence', status: '已实现',
+    id: 'S9', section: '03 工程平台', layout: 'annotated-platform', status: '已实现',
     title: '可交互工程平台贯通配置、决策、执行与追溯',
     claim: '评委可以创建仿真任务、观察事件推进、比较策略并导出同一运行的结果依据。',
     evidence: [ui(FIG.product, '任务决策', '星地智调工程操作平台任务决策页面'), figure(FIG.architecture, '任务闭环', '前端操作与后端状态的对应关系')],
@@ -127,16 +127,21 @@ export const MAIN_SLIDES = Object.freeze([
     sourceNote: '交互结果属于当前仿真任务；正式结论使用预登记180条轨迹的配对实验。',
   },
   {
-    id: 'S11', section: '04 正式验证', layout: 'experiment-protocol', status: '540次运行完成',
+    id: 'S11', section: '04 正式验证', layout: 'data-dashboard', status: '540次运行完成',
     title: '540次共享轨迹验证保证策略公平可比',
     claim: '相同输入、环境与种子下比较EDF、Value和Learned，统计规则在运行前固定。',
     evidence: [figure(FIG.formal, '版本与配对', '正式输入、三策略运行、配对统计和发布流程')],
     supportingFacts: ['预登记180条唯一输入，覆盖18工况×10轨迹', '三策略共540/540次运行，失败、缺失和重试均为0', '模型、配置、统计规则、数据划分和结果包以哈希绑定'],
+    evidenceStamps: [
+      { value: '180', label: '登记输入', note: '18工况 × 10条共享轨迹' },
+      { value: '540/540', label: '策略运行', note: '失败、缺失与重试均为0' },
+      { value: 'HASH', label: '发布校验', note: '模型、配置、统计与结果绑定' },
+    ],
     businessMeaning: '评委看到的不只是结果数字，还能看到结果如何生成、为何可以复查。',
     sourceNote: '核心统计产物已完成双人独立复核；统一发布对象已完成哈希绑定。',
   },
   {
-    id: 'S12', section: '04 上线校验', layout: 'engineering-boundary', status: '负结果已发布',
+    id: 'S12', section: '04 上线校验', layout: 'experiment-protocol', status: '负结果已发布',
     title: '模型上线校验保留可靠规则基线',
     claim: '540/540次运行完成，统一发布校验确认冻结模型未通过域外上线条件，规则策略继续提供可用调度。',
     evidence: [figure(FIG.reliability, '上线边界', '模型失效识别、规则回退和发布状态控制')],

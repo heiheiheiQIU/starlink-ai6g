@@ -82,3 +82,10 @@ test('guard slide distinguishes observed feasibility from simulated truth', asyn
   assert.match(text, /仿真真值/);
   assert.match(text, /回退/);
 });
+
+test('formal verification dashboard carries distinct input run and release stamps', async () => {
+  const { MAIN_SLIDES } = await import('../scripts/presentation_story_v2.mjs');
+  const formal = MAIN_SLIDES[10];
+  assert.deepEqual(formal.evidenceStamps.map((item) => item.label), ['登记输入', '策略运行', '发布校验']);
+  assert.deepEqual(formal.evidenceStamps.map((item) => item.value), ['180', '540/540', 'HASH']);
+});

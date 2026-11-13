@@ -2,16 +2,17 @@ import assert from 'node:assert/strict';
 import path from 'node:path';
 import test from 'node:test';
 
-test('layout module exposes six evidence-dense renderers and readable typography', async () => {
+test('layout module exposes eight evidence-dense renderers and readable typography', async () => {
   const layouts = await import('../scripts/presentation_layouts_v2.mjs');
   for (const name of [
     'renderScenarioTimeline', 'renderComparisonMatrix', 'renderMechanismChain',
     'renderExperimentProtocol', 'renderEngineeringBoundary', 'renderProductEvidence',
+    'renderAnnotatedPlatform', 'renderDataDashboard',
   ]) assert.equal(typeof layouts[name], 'function', `${name} must be exported`);
   assert.ok(layouts.TYPOGRAPHY.body >= 18);
   assert.ok(layouts.TYPOGRAPHY.source >= 10.5);
   assert.ok(layouts.TYPOGRAPHY.title >= 32);
-  assert.equal(new Set(Object.values(layouts.LAYOUT_FAMILIES)).size, 6);
+  assert.equal(new Set(Object.values(layouts.LAYOUT_FAMILIES)).size, 8);
 });
 
 test('layout geometry stays inside the 1600 by 900 canvas', async () => {
@@ -38,6 +39,7 @@ test('shared primitives are available to the deck builder', async () => {
   const layouts = await import('../scripts/presentation_layouts_v2.mjs');
   for (const name of [
     'addThemeBackground', 'addClaimHeader', 'addEvidencePanel',
-    'addMetricStrip', 'addInterpretation', 'addSourceNote',
+    'addMetricStrip', 'addInterpretation', 'addSourceNote', 'addTimelineFacts',
+    'addEvidenceStamps',
   ]) assert.equal(typeof layouts[name], 'function', `${name} must be exported`);
 });

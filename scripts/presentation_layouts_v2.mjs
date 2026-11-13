@@ -30,6 +30,8 @@ export const LAYOUT_FAMILIES = Object.freeze({
   experiment: 'experiment-protocol',
   boundary: 'engineering-boundary',
   product: 'product-evidence',
+  annotated: 'annotated-platform',
+  dashboard: 'data-dashboard',
 });
 
 const common = {
@@ -73,6 +75,19 @@ export const LAYOUT_GEOMETRY = Object.freeze({
     evidence: { left: 72, top: 214, width: 1020, height: 516 },
     facts: { left: 1120, top: 214, width: 408, height: 516 },
     meaning: { left: 72, top: 758, width: 1456, height: 66 },
+  },
+  annotated: {
+    ...common,
+    evidence: { left: 72, top: 214, width: 1110, height: 516 },
+    facts: { left: 1210, top: 214, width: 318, height: 516 },
+    meaning: { left: 72, top: 758, width: 1456, height: 66 },
+  },
+  dashboard: {
+    ...common,
+    facts: { left: 72, top: 214, width: 1456, height: 116 },
+    evidence: { left: 72, top: 356, width: 930, height: 368 },
+    audit: { left: 1030, top: 356, width: 498, height: 368 },
+    meaning: { left: 72, top: 752, width: 1456, height: 72 },
   },
 });
 
@@ -202,6 +217,49 @@ function factStack(slide, facts, position, { accent = COLORS.cyan, heading = '�
   });
 }
 
+export function addTimelineFacts(slide, facts, position, { accent = COLORS.teal, heading = '业务推进链' } = {}) {
+  validatePosition(position);
+  addShape(slide, 'roundRect', position, '#0B1E31/93', { fill: `${accent}/64`, width: 1.2 }, 'shadow-md');
+  addText(slide, heading, { left: position.left + 24, top: position.top + 22, width: position.width - 48, height: 28 },
+    { fontSize: 17, bold: true, color: accent });
+  const startTop = position.top + 70;
+  const step = (position.height - 98) / facts.length;
+  const railX = position.left + 42;
+  if (facts.length > 1) addShape(slide, 'rect', {
+    left: railX - 1, top: startTop + 15, width: 2, height: step * (facts.length - 1),
+  }, `${accent}/52`);
+  facts.forEach((fact, index) => {
+    const top = startTop + index * step;
+    addShape(slide, 'ellipse', { left: railX - 11, top: top + 4, width: 22, height: 22 },
+      index === 0 ? accent : '#0D2237', { fill: accent, width: 2 });
+    addText(slide, `0${index + 1}`, { left: railX + 22, top, width: 42, height: 24 },
+      { fontSize: 12.5, bold: true, color: accent });
+    addText(slide, fact, { left: railX + 66, top: top - 2, width: position.width - 124, height: step - 12 },
+      { fontSize: 16.5, color: COLORS.white });
+  });
+}
+
+export function addEvidenceStamps(slide, stamps, position) {
+  validatePosition(position);
+  addShape(slide, 'roundRect', position, '#0B1E31/93', { fill: `${COLORS.blue}/62`, width: 1.2 }, 'shadow-md');
+  addText(slide, '证据闭环', { left: position.left + 26, top: position.top + 22, width: position.width - 52, height: 28 },
+    { fontSize: 17, bold: true, color: COLORS.blue });
+  const gap = 12;
+  const cardHeight = (position.height - 82 - gap * (stamps.length - 1)) / stamps.length;
+  stamps.forEach((stamp, index) => {
+    const top = position.top + 66 + index * (cardHeight + gap);
+    const accent = [COLORS.cyan, COLORS.teal, COLORS.amber][index % 3];
+    addShape(slide, 'roundRect', { left: position.left + 24, top, width: position.width - 48, height: cardHeight },
+      '#10283F/94', { fill: `${accent}/55`, width: 1 });
+    addText(slide, stamp.value, { left: position.left + 44, top: top + 13, width: 118, height: cardHeight - 22 },
+      { fontSize: stamp.value.length > 6 ? 20 : 25, bold: true, color: accent });
+    addText(slide, stamp.label, { left: position.left + 174, top: top + 13, width: position.width - 224, height: 26 },
+      { fontSize: 15, bold: true, color: COLORS.white });
+    addText(slide, stamp.note, { left: position.left + 174, top: top + 42, width: position.width - 224, height: cardHeight - 50 },
+      { fontSize: 12.5, color: COLORS.muted });
+  });
+}
+
 async function prepare(slide, spec, pageLabel) {
   await addThemeBackground(slide);
   addClaimHeader(slide, spec, pageLabel);
@@ -211,7 +269,7 @@ export async function renderScenarioTimeline({ slide, spec, pageLabel }) {
   const g = LAYOUT_GEOMETRY.scenario;
   await prepare(slide, spec, pageLabel);
   await addEvidencePanel(slide, { ...spec.evidence[0], position: g.evidence, label: '场景证据' });
-  factStack(slide, spec.supportingFacts, g.facts, { heading: '约束与任务' });
+  addTimelineFacts(slide, spec.supportingFacts, g.facts, { heading: '约束与任务' });
   addInterpretation(slide, spec.businessMeaning, g.meaning);
   addSourceNote(slide, spec.sourceNote);
 }
@@ -261,6 +319,25 @@ export async function renderProductEvidence({ slide, spec, pageLabel }) {
   addSourceNote(slide, spec.sourceNote);
 }
 
+export async function renderAnnotatedPlatform({ slide, spec, pageLabel }) {
+  const g = LAYOUT_GEOMETRY.annotated;
+  await prepare(slide, spec, pageLabel);
+  await addEvidencePanel(slide, { ...spec.evidence[0], position: g.evidence, fit: 'cover', label: '实时业务工作台' });
+  addTimelineFacts(slide, spec.supportingFacts, g.facts, { accent: COLORS.teal, heading: '操作到证据' });
+  addInterpretation(slide, spec.businessMeaning, g.meaning, { accent: COLORS.teal });
+  addSourceNote(slide, spec.sourceNote);
+}
+
+export async function renderDataDashboard({ slide, spec, pageLabel }) {
+  const g = LAYOUT_GEOMETRY.dashboard;
+  await prepare(slide, spec, pageLabel);
+  addMetricStrip(slide, spec.supportingFacts, g.facts, { compact: true });
+  await addEvidencePanel(slide, { ...spec.evidence[0], position: g.evidence, label: '实验与发布证据' });
+  addEvidenceStamps(slide, spec.evidenceStamps, g.audit);
+  addInterpretation(slide, spec.businessMeaning, g.meaning, { accent: COLORS.blue });
+  addSourceNote(slide, spec.sourceNote);
+}
+
 export async function renderHero({ slide, spec, pageLabel }) {
   const g = HERO_GEOMETRY;
   await addThemeBackground(slide, { hero: true });
@@ -287,4 +364,6 @@ export const RENDERERS = Object.freeze({
   'experiment-protocol': renderExperimentProtocol,
   'engineering-boundary': renderEngineeringBoundary,
   'product-evidence': renderProductEvidence,
+  'annotated-platform': renderAnnotatedPlatform,
+  'data-dashboard': renderDataDashboard,
 });
