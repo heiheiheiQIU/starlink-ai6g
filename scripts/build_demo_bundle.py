@@ -109,7 +109,7 @@ SOURCE_PROVENANCE.json 是本包来源。历史包不包含在当前运行源码
 第二台物理机器需实际执行 accept.py；同机重复运行不能算作异机验收。
 ''',encoding='utf-8')
     def sha(path): return hashlib.sha256(path.read_bytes()).hexdigest()
-    provenance = dict(schema_version='b-final-demo-v1',source_commit=commit,
+    provenance = dict(schema_version='xingdizhidiao-complete-release-v2',source_commit=commit,
                       formal_source_commit='48157a8f4a1cdd7770685b79deb3fe4524b1bf7d',
                       frontend_source_commit=commit,
                       runtime='Windows x64 / Python 3.12',scope='synthetic_sandbox',
