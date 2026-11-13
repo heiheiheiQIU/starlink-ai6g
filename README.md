@@ -1,8 +1,8 @@
 # 星地智调：AI+6G健康感知通信调度
 
-> 2026-11-12 最新状态：A/C结果复核已合并，B生成了[独立统一发布对象](docs/evidence/B/unified_release_2026-11-12/release.json)，两组正式合成域结论均为负。原始540次结果、模型和summary字节保持不变，原始pending字段不改写。前端、报告与PPT读取独立发布状态。C已完成11月10日原包异机验收，新封版包另行记录验收。新训练和Hybrid均未启用。
+> 2026-11-13 最终提交状态：A/C结果复核已合并，B生成了[独立统一发布对象](docs/evidence/B/unified_release_2026-11-12/release.json)，两组正式合成域结论均为负。原始540次结果、模型和summary字节保持不变，原始pending字段不改写。完整离线包v2已经补齐单端口前后端、运行接口、SQLite知识库、RAG检索与智能研判链路，并在全新目录通过核收；新训练和Hybrid均未启用。
 
-定稿接手入口：[B统一发布与封版交付](docs/handoffs/B_统一发布与封版交付_2026-11-12.md)、[新版离线交付包](deliveries/B_final_release_20261112_v1.zip)。
+定稿接手入口：[提交与复现README](docs/submission/README_提交与复现.md)、[完整离线包v2核收记录](docs/acceptance/C_complete_release_package_acceptance_2026-11-13.md)、`runs/xingdizhidiao_complete_release_20261113_v2.zip`。该包不需要Node、pnpm或Git；执行`accept.py`完成离线验收，执行`start.py`启动完整平台，执行`start_with_assistant.ps1`安全输入临时API密钥并启用在线研判。
 
 审计后补交：[原始离线 ZIP 与独立哈希说明](deliveries/README.md)、[C 第二台电脑验收交接单](docs/handoffs/B_C_原包与第二机验收_2026-11-10.md)。运行包保持原字节，A 批准前不扩充训练数据。
 
