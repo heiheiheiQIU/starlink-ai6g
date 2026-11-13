@@ -45,3 +45,69 @@ def test_isolated_runtime_contains_learned_scorer_dependency_closure(tmp_path):
     result = subprocess.run([sys.executable,'-I','-c',code,str(tmp_path)],cwd=tmp_path,capture_output=True,text=True)
     assert result.returncode==0,result.stderr
     assert 'a5226264d3a60f7d858e4d410595668b44b8dbd4c9a8bfa05191c1fd80461e4a' in result.stdout
+
+
+def test_runtime_payload_contains_every_reviewed_assistant_source():
+    from backend.assistant.sources import SOURCE_SPECS
+    from scripts.build_demo_bundle import ROOT, runtime_paths
+    import subprocess
+
+    tracked = subprocess.check_output(['git', 'ls-files'], cwd=ROOT, text=True).splitlines()
+    payload = set(runtime_paths(tracked))
+
+    assert 'backend/assistant/service.py' in payload
+    for relative, _collection in SOURCE_SPECS:
+        assert relative in payload
+
+
+def test_assistant_launcher_prompts_without_persisting_a_credential():
+    from scripts.build_demo_bundle import assistant_launcher_text
+
+    launcher = assistant_launcher_text()
+
+    assert 'Read-Host' in launcher
+    assert '-AsSecureString' in launcher
+    assert 'ASSISTANT_API_KEY' in launcher
+    assert 'deepseek-chat' in launcher
+    assert 'Set-Content' not in launcher
+    assert 'Out-File' not in launcher
+
+
+def test_portable_acceptance_requires_indexed_and_cited_assistant():
+    from scripts.demo_acceptance import verify_assistant_http
+
+    class Response:
+        def __init__(self, payload):
+            self.payload = json.dumps(payload).encode('utf-8')
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *_args):
+            return False
+
+        def read(self):
+            return self.payload
+
+    class Opener:
+        def open(self, request, timeout=10):
+            url = request.full_url if hasattr(request, 'full_url') else str(request)
+            if url.endswith('/assistant/status'):
+                return Response({'mode': 'local_evidence', 'provider_configured': False, 'model': None})
+            if url.endswith('/assistant/knowledge'):
+                return Response({'status': {'document_count': 8, 'chunk_count': 20, 'collection_count': 4}})
+            if url.endswith('/assistant/chat'):
+                return Response({'mode': 'local_evidence', 'citations': [{'source_path': 'docs/report/report_v3.md'}], 'degraded_reason': 'MODEL_API_NOT_CONFIGURED'})
+            raise AssertionError(url)
+
+    result = verify_assistant_http(Opener(), 'http://127.0.0.1:8030')
+
+    assert result == {
+        'mode': 'local_evidence',
+        'provider_configured': False,
+        'document_count': 8,
+        'chunk_count': 20,
+        'collection_count': 4,
+        'chat_mode': 'local_evidence',
+        'citation_count': 1,
+    }

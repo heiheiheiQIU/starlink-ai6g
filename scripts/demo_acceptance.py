@@ -10,7 +10,7 @@ import subprocess
 import sys
 import sysconfig
 import time
-from urllib.request import build_opener, ProxyHandler
+from urllib.request import build_opener, ProxyHandler, Request
 import venv
 
 
@@ -39,6 +39,36 @@ def verify_integrity(root):
     return len(manifest)
 
 
+def verify_assistant_http(opener, base_url):
+    with opener.open(f'{base_url}/assistant/status', timeout=10) as response:
+        status = json.load(response)
+    if status.get('mode') != 'local_evidence' or status.get('provider_configured') is not False:
+        raise ValueError('Assistant acceptance must start without an external provider')
+    with opener.open(f'{base_url}/assistant/knowledge', timeout=10) as response:
+        knowledge = json.load(response)
+    counts = knowledge.get('status', {})
+    if min(int(counts.get(key, 0)) for key in ('document_count', 'chunk_count', 'collection_count')) <= 0:
+        raise ValueError('Assistant knowledge base is empty')
+    payload = json.dumps({'question': '当前健康状态如何影响调度决策？', 'run_id': None}, ensure_ascii=False).encode('utf-8')
+    request = Request(
+        f'{base_url}/assistant/chat', data=payload,
+        headers={'Content-Type': 'application/json; charset=utf-8'}, method='POST')
+    with opener.open(request, timeout=20) as response:
+        chat = json.load(response)
+    citations = chat.get('citations') or []
+    if chat.get('mode') != 'local_evidence' or not citations:
+        raise ValueError('Assistant did not return cited local evidence')
+    return {
+        'mode': status['mode'],
+        'provider_configured': status['provider_configured'],
+        'document_count': counts['document_count'],
+        'chunk_count': counts['chunk_count'],
+        'collection_count': counts['collection_count'],
+        'chat_mode': chat['mode'],
+        'citation_count': len(citations),
+    }
+
+
 def run(root, port, output):
     root, output = root.resolve(), output.resolve()
     if output.exists():
@@ -62,6 +92,7 @@ def run(root, port, output):
         venv.EnvBuilder(with_pip=True).create(env_dir)
         python = env_dir/'Scripts/python.exe'
         process_env = dict(os.environ, PYTHONIOENCODING='utf-8', PYTHONUTF8='1')
+        process_env.pop('ASSISTANT_API_KEY', None)
         with (output/'install.log').open('w',encoding='utf-8') as log:
             subprocess.run([str(python),'-m','pip','install','--no-index','--find-links',str(root/'wheelhouse'),'-r',str(root/'api_runtime.lock.txt')],check=True,stdout=log,stderr=subprocess.STDOUT,env=process_env)
             subprocess.run([str(python),'-m','pip','check'],check=True,stdout=log,stderr=subprocess.STDOUT,env=process_env)
@@ -87,10 +118,14 @@ def run(root, port, output):
                 with opener.open(f'http://127.0.0.1:{port}'+asset,timeout=10) as response:
                     if not response.read():
                         raise ValueError('Empty frontend asset')
-            with opener.open(f'http://127.0.0.1:{port}/openapi.json') as response:
-                if '/runs' not in json.load(response)['paths']:
+            base_url = f'http://127.0.0.1:{port}'
+            with opener.open(base_url+'/openapi.json') as response:
+                paths = json.load(response)['paths']
+                required = {'/runs', '/assistant/status', '/assistant/knowledge', '/assistant/chat'}
+                if not required.issubset(paths):
                     raise ValueError('Backend route missing')
             report['launcher_static_assets'] = assets
+            report['assistant'] = verify_assistant_http(opener, base_url)
         finally:
             server.terminate()
             try:

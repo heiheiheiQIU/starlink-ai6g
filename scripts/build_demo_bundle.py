@@ -7,12 +7,45 @@ import shutil
 import subprocess
 import zipfile
 
+from backend.assistant.sources import SOURCE_SPECS
+
 ROOT = Path(__file__).resolve().parents[1]
 
 
 def runtime_paths(tracked):
+    knowledge_sources = {relative for relative, _collection in SOURCE_SPECS}
     return [p for p in tracked if p.startswith(('backend/','configs/','artifacts/','scripts/'))
-            or p in {'training/__init__.py','training/policy_features.py'}]
+            or p in {'training/__init__.py','training/policy_features.py'}
+            or p in knowledge_sources]
+
+
+def assistant_launcher_text():
+    return r'''param(
+    [int]$Port = 8000
+)
+$ErrorActionPreference = 'Stop'
+$Root = Split-Path -Parent $MyInvocation.MyCommand.Path
+$Python = Join-Path $Root 'env\Scripts\python.exe'
+if (-not (Test-Path -LiteralPath $Python)) {
+    throw '尚未创建离线运行环境，请先执行：py -3.12 accept.py'
+}
+$SecureKey = Read-Host '请输入 DeepSeek API Key（仅保存在当前进程，不写入文件）' -AsSecureString
+$Pointer = [Runtime.InteropServices.Marshal]::SecureStringToBSTR($SecureKey)
+try {
+    $env:ASSISTANT_API_KEY = [Runtime.InteropServices.Marshal]::PtrToStringBSTR($Pointer)
+} finally {
+    [Runtime.InteropServices.Marshal]::ZeroFreeBSTR($Pointer)
+    Remove-Variable SecureKey -ErrorAction SilentlyContinue
+}
+$env:ASSISTANT_API_BASE = 'https://api.deepseek.com'
+$env:ASSISTANT_MODEL = 'deepseek-chat'
+$env:ASSISTANT_TIMEOUT_S = '20'
+try {
+    & $Python (Join-Path $Root 'start.py') --port $Port
+} finally {
+    Remove-Item Env:ASSISTANT_API_KEY -ErrorAction SilentlyContinue
+}
+'''
 
 
 def build(output, wheels):
@@ -51,16 +84,25 @@ if __name__ == '__main__':
     os.chdir(ROOT/'source')
     uvicorn.run(app, host='127.0.0.1', port=args.port)
 ''',encoding='utf-8')
-    (output/'README.txt').write_text('''星地智调 · B 最终离线演示候选包
+    (output/'start_with_assistant.ps1').write_text(assistant_launcher_text(),encoding='utf-8-sig')
+    (output/'assistant.env.example').write_text('''ASSISTANT_API_BASE=https://api.deepseek.com
+ASSISTANT_API_KEY=在启动时安全输入，不要写入交付包
+ASSISTANT_MODEL=deepseek-chat
+ASSISTANT_TIMEOUT_S=20
+''',encoding='utf-8')
+    (output/'README.txt').write_text('''星地智调 · 完整离线演示包
 环境：Windows x64，Python 3.12。依赖轮子已包含，运行不需要 Node、Git 或联网。
 请先解压到一个全新目录，在该目录执行：
   py -3.12 accept.py
-验收将校验文件、创建 env、离线安装、检查页面与 API，执行 S1/S2/S3、健康对照和复跑并导出 ZIP。
+验收将校验文件、创建 env、离线安装，检查页面、运行 API、RAG 知识库与本地证据回答，执行 S1/S2/S3、健康对照和复跑并导出 ZIP。
 所有日志位于 acceptance 下；失败不覆盖，请保留整份目录并在另一全新目录重试。
-验收完成后启动：
+不使用外部模型时启动（本地证据模式）：
   .\\env\\Scripts\\python.exe start.py
+录制智能研判在线模型时启动（密钥只进入当前进程，不写入文件）：
+  .\\start_with_assistant.ps1
 打开 http://127.0.0.1:8000，选择真实沙盒及 S1/S2/S3 并运行。
 若默认端口已用，启动加 --port 8040；验收加 --port 8042。
+智能研判必须先命中包内证据；证据不足时会拒绝生成，模型不可绕过该门禁。
 真实演示中 EDF 为 S1/S3 全交付，Learned 为零交付；S2 两者均为零，保持原样展示。
 演示为 synthetic/sandbox，不能替代正式540次结果或当作AI增益。
 SOURCE_PROVENANCE.json 是本包来源。历史包不包含在当前运行源码内。
