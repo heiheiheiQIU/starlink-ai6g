@@ -6,7 +6,16 @@
 
 审计后补交：[原始离线 ZIP 与独立哈希说明](deliveries/README.md)、[C 第二台电脑验收交接单](docs/handoffs/B_C_原包与第二机验收_2026-11-10.md)。运行包保持原字节，A 批准前不扩充训练数据。
 
-本轮集成验证：后端全库 741 通过、1 项 Linux 专用跳过；前端 132 测试、TypeScript 与生产构建通过；材料检查11项通过。learned 已接入 Runner/Guard 及五接口，异常 EDF 回退与 Windows 进程回收保留。原 WP2 集成历史见[WP2交接](docs/handoffs/B_WP2_learned_2026-11-04.md)。
+本轮集成验证：后端全库 741 通过、1 项 Linux 专用跳过；前端最终合并状态 141 项测试、TypeScript 与生产构建通过；材料检查通过。learned 已接入 Runner/Guard 及五接口，异常 EDF 回退与 Windows 进程回收保留。原 WP2 集成历史见[WP2交接](docs/handoffs/B_WP2_learned_2026-11-04.md)。
+
+## 提交材料入口
+
+- [提交与复现README](docs/submission/README_提交与复现.md)
+- [上传文件清单](docs/submission/SUBMISSION_MANIFEST.md)
+- [演示视频录制与字幕脚本](docs/submission/星地智调_演示视频录制与字幕脚本.md)
+- [作品方案提交版](docs/report/星地智调_作品方案_v4_提交版.docx)
+- [路演PPT提交版](docs/presentation/generated/星地智调_主讲稿_v5_提交版.pptx)
+- [佐证材料提交版](docs/submission/星地智调_佐证材料.docx)
 
 当前候选以WP1统一版本为基础，已纳入A审计657f39c和C复核63c7740。A可按[B确认的教师支持域](docs/handoffs/B_teacher_support_2026-11-04.md)开展新版本小批生成与审计；此前进度见[B接续记录](docs/handoffs/B_next_readiness_2026-11-04.md)。原始分支与回执保留，共享main尚未更新。
 

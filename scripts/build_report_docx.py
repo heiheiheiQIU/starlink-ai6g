@@ -108,12 +108,22 @@ def configure_reference_document(document: docx.Document) -> None:
     normal.paragraph_format.widow_control = True
     _set_first_line_chars(normal, 2)
 
+    for name in ("Body Text", "First Paragraph"):
+        if name in [style.name for style in styles]:
+            _set_font(styles[name], "宋体", 12)
+            styles[name].paragraph_format.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
+            styles[name].paragraph_format.line_spacing = 1.15
+            styles[name].paragraph_format.space_before = Pt(0)
+            styles[name].paragraph_format.space_after = Pt(4)
+            styles[name].paragraph_format.widow_control = True
+            _set_first_line_chars(styles[name], 2)
+
     _set_font(styles["Title"], "黑体", 22, True)
     styles["Title"].paragraph_format.alignment = WD_ALIGN_PARAGRAPH.CENTER
     styles["Title"].paragraph_format.space_after = Pt(18)
 
     heading_rules = (
-        ("Heading 1", 16, WD_ALIGN_PARAGRAPH.CENTER, 16, 10),
+        ("Heading 1", 16, WD_ALIGN_PARAGRAPH.LEFT, 16, 10),
         ("Heading 2", 14, WD_ALIGN_PARAGRAPH.LEFT, 12, 6),
         ("Heading 3", 12, WD_ALIGN_PARAGRAPH.LEFT, 9, 4),
         ("Heading 4", 12, WD_ALIGN_PARAGRAPH.LEFT, 6, 3),
@@ -579,10 +589,43 @@ def insert_report_front_matter(document) -> None:
     toc_break.add_run().add_break(WD_BREAK.PAGE)
 
 
+def normalize_body_heading_alignment(document) -> None:
+    """Remove Pandoc's paragraph-level centering from report headings."""
+    for paragraph in document.paragraphs:
+        if paragraph.style and paragraph.style.name in {
+            "Heading 1",
+            "Heading 2",
+            "Heading 3",
+            "Heading 4",
+        }:
+            paragraph.alignment = WD_ALIGN_PARAGRAPH.LEFT
+
+
+def normalize_body_typography(document) -> None:
+    """Restore report-like body alignment after Pandoc direct formatting."""
+    body_started = False
+    for paragraph in document.paragraphs:
+        if paragraph.text.strip() == "作品简介":
+            body_started = True
+        if not body_started or not paragraph.text.strip():
+            continue
+        if paragraph._p.findall(".//m:oMath", {"m": M_NS}):
+            continue
+        if paragraph._p.findall(".//w:drawing", {"w": W_NS}):
+            continue
+        style_name = paragraph.style.name if paragraph.style else ""
+        if style_name in {"Body Text", "First Paragraph", "Normal"}:
+            paragraph.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
+        elif style_name == "Compact":
+            paragraph.alignment = WD_ALIGN_PARAGRAPH.LEFT
+
+
 def postprocess(out: Path, source: Path) -> None:
     document = docx.Document(str(out))
     configure_reference_document(document)
     insert_report_front_matter(document)
+    normalize_body_heading_alignment(document)
+    normalize_body_typography(document)
     table_labels = extract_table_labels(source)
     appendix_table_labels = extract_appendix_table_labels(source.read_text(encoding="utf-8"))
     table_bookmark_map: dict[str, str] = {}
