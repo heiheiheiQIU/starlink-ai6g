@@ -38,7 +38,7 @@ export const SLIDE_GUARDRAILS = Object.freeze({
 export const MAIN_SLIDES = Object.freeze([
   {
     id: 'S1', section: '项目定位', layout: 'hero', status: '内容已复核',
-    title: '星地智调',
+    title: '星地智调：AI+6G健康感知通信调度',
     claim: '让有限的星地连接优先承载更重要的信息',
     evidence: [figure(FIG.architecture, '全局闭环', 'AI+6G健康感知智能通信调度闭环')],
     supportingFacts: ['AI估计候选动作价值', 'Guard校验动作并在异常时回退', '事件证据贯穿发送与裁决'],
