@@ -10,6 +10,8 @@
 
 **Spec:** 本计划直接依据`docs/superpowers/specs/2026-11-13-submission-materials-finalization-design.md`、`docs/report/report_v3.md`、`docs/presentation/generated/星地智调_主讲稿_v5_提交版.pptx`、`docs/evidence/B/unified_release_2026-11-12/release.json`、2026年11月24日总决赛通知及2026年11月27日发布的《第八届AIC算法大赛总决赛参赛指南-1127(1).pdf》执行。新指南与旧计划冲突时，以新指南为准。
 
+**Approved Enhancement Plan:** 2026年11月27日团队批准“可信AI诊断＋重点视觉升级”路线，具体实现、停止线和验收见`docs/superpowers/plans/2026-11-27-national-final-trustworthy-ai-visual-sprint.md`。该增强计划不改变本计划中的正式结果与参赛指南硬约束。
+
 ## 2026年11月27日参赛指南增量裁决
 
 新指南带来的变化必须直接落到执行，不仅留在行政备注中：
