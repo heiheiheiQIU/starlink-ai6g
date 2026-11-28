@@ -20,14 +20,12 @@ def main() -> int:
 
     payload = {
         "schema_version": "claim-values-v1",
-        "generated_from": str(spec_path),
+        "generated_from": spec_path.as_posix(),
         "claims": claims,
     }
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    out_path.write_text(
-        json.dumps(payload, ensure_ascii=False, indent=2) + "\n",
-        encoding="utf-8",
-    )
+    with out_path.open("w", encoding="utf-8", newline="\n") as output:
+        output.write(json.dumps(payload, ensure_ascii=False, indent=2) + "\n")
     pending = [key for key, item in claims.items() if item.get("status") != "signed_off"]
     print(f"[claims] 已生成 {out_path}；共 {len(claims)} 条，待签核 {len(pending)} 条：{pending}")
     return 0

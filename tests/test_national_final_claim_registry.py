@@ -126,6 +126,13 @@ def test_generated_registry_matches_spec_and_data_recovery_is_pending(claims):
     assert claims["claim-A1"]["value"] is None
 
 
+def test_generated_registry_uses_repository_stable_lf_bytes():
+    registry = (ROOT / "docs/report/claim_values.json").read_bytes()
+    assert b"\r\n" not in registry
+    assert registry.endswith(b"\n")
+    assert json.loads(registry)["generated_from"] == "docs/materials/claims_spec.json"
+
+
 def test_historical_raw_summary_stays_pending_and_byte_identical():
     summary = f"{RAW_ANALYSIS}/summary.json"
     assert read_json(summary)["result_signoff"] == "pending"

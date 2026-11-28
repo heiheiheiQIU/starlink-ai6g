@@ -1,0 +1,32 @@
+Command:
+node --test tests/national_final_figures.test.mjs tests/report_narrative_finalization.test.mjs
+
+Result:
+tests 19
+suites 0
+pass 19
+fail 0
+cancelled 0
+skipped 0
+todo 0
+
+Passing checks:
+PASS signed release and full mirrored inventory
+PASS F01 artwork, provenance and print formats
+PASS F02 artwork, provenance and print formats
+PASS F03 artwork, provenance and print formats
+PASS F04 artwork, provenance and print formats
+PASS F05 artwork, provenance and print formats
+PASS introduction defines the value chain before the model boundary
+PASS the same thesis frames the introduction and the design principles
+PASS the report binds the five national-final figures among twelve labeled figures
+PASS an unnumbered architecture strip immediately precedes the signed F03 figure
+PASS current capabilities and planned validation are compared side by side
+PASS semantic cross-references resolve and appendices are peer chapters
+PASS deployment scopes the two signed offline receipts to their own packages
+PASS the walkthrough motivates coverage without delimiting policy differences
+PASS scene summary is a standalone 300 to 500 character official-template section
+PASS background explains six causal layers instead of relying on policy slogans
+PASS formal-result narrative leads with completeness and preserves every limitation
+PASS deployment value distinguishes three reusable paths and current boundaries
+PASS report has no stale A-review dependency

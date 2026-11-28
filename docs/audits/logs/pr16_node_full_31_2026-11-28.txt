@@ -1,0 +1,44 @@
+Command:
+node --test tests/national_final_figures.test.mjs tests/report_master_figure_v4.test.mjs tests/report_narrative_finalization.test.mjs tests/formal_results_materials.test.mjs tests/submission_materials_contract.test.mjs
+
+Result:
+tests 31
+suites 0
+pass 31
+fail 0
+cancelled 0
+skipped 0
+todo 0
+
+Passing checks:
+PASS signed formal summary generates two report-grade SVG masters and a traceable manifest
+PASS pending or unsigned formal summary is rejected without creating material figures
+PASS generator refuses to overwrite an existing output directory
+PASS signed release and full mirrored inventory
+PASS F01 artwork, provenance and print formats
+PASS F02 artwork, provenance and print formats
+PASS F03 artwork, provenance and print formats
+PASS F04 artwork, provenance and print formats
+PASS F05 artwork, provenance and print formats
+PASS source contract freezes signed teacher, event, energy and result evidence
+PASS master figure is a four-panel white-background scientific plate with honest scope
+PASS master figure keeps the report caption outside the SVG
+PASS all text stays inside the canvas and the score panel carries scientific metadata
+PASS the v4 report pack contains six evidence-dense master figures
+PASS formal and AI-limitation figures preserve pending and negative-result boundaries
+PASS paired-policy routing is a fan-out and the engineering feedback avoids step nodes
+PASS introduction defines the value chain before the model boundary
+PASS the same thesis frames the introduction and the design principles
+PASS the report binds the five national-final figures among twelve labeled figures
+PASS an unnumbered architecture strip immediately precedes the signed F03 figure
+PASS current capabilities and planned validation are compared side by side
+PASS semantic cross-references resolve and appendices are peer chapters
+PASS deployment scopes the two signed offline receipts to their own packages
+PASS the walkthrough motivates coverage without delimiting policy differences
+PASS scene summary is a standalone 300 to 500 character official-template section
+PASS background explains six causal layers instead of relying on policy slogans
+PASS formal-result narrative leads with completeness and preserves every limitation
+PASS deployment value distinguishes three reusable paths and current boundaries
+PASS report has no stale A-review dependency
+PASS public identity freezes a work name within the 20-character submission limit
+PASS current public-facing report, deck story, readme and frontend use the frozen short name

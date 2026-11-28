@@ -3,7 +3,7 @@
   "status": "final_for_national_review",
   "source_release": "formal-v2-release-20261112-v1",
   "source_sha256": {
-    "docs/report/claim_values.json": "a93d06aa2936b186026461ac25eb751bdc0bbcbb47f6cf4877631ff473e911cc",
+    "docs/report/claim_values.json": "fdfff24d57d948cc96b846827da602ff1f3e35486d0b71aaea588375576ebf6e",
     "docs/evidence/B/unified_release_2026-11-12/release.json": "c26a97658b0bf366d241f23ee79c7e9dc8e304661f851cc15f3eb29ef52cfb29",
     "frontend/public/data/formal_v2_release.json": "c26a97658b0bf366d241f23ee79c7e9dc8e304661f851cc15f3eb29ef52cfb29"
   },

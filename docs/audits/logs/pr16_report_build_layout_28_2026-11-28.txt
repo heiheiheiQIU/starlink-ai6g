@@ -1,0 +1,10 @@
+Command:
+$env:PANDOC_PATH='C:\Users\ASUS\AppData\Local\Temp\pro2-a2-report\pypandoc\files\pandoc.exe'
+<Codex内置Python> -m unittest scripts.tests.test_build_report_docx scripts.tests.test_update_national_final_report tests.test_report_submission_layout tests.test_report_table_styles
+
+Result:
+............................
+----------------------------------------------------------------------
+Ran 28 tests in 0.335s
+
+OK
