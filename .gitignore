@@ -33,6 +33,7 @@ dist/
 frontend/dist/
 *.tsbuildinfo
 .presentation-build/
+.qa/
 
 # 操作系统
 Thumbs.db

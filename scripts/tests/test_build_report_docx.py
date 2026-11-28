@@ -16,6 +16,44 @@ SPEC.loader.exec_module(MODULE)
 
 
 class ReportBuilderTests(unittest.TestCase):
+    def test_validate_source_consistency_rejects_event_count_mismatch(self):
+        source = """### 事件流字段（七类事件）
+
+| event_type | 含义 |
+|---|---|
+| arrived | 到达 |
+| decision | 决策 |
+| sent | 发送 |
+| received | 接收 |
+| acked | 确认 |
+| dropped | 丢失 |
+| snapshot | 快照 |
+| fallback | 回退 |
+| window_changed | 窗口变化 |
+"""
+        with self.assertRaisesRegex(ValueError, "事件类型声明为7类，表中实际为9类"):
+            MODULE.validate_source_consistency(source)
+
+    def test_validate_source_consistency_rejects_appendix_navigation_mismatch(self):
+        source = """## 七、附录
+
+- 附录A 数据字典；
+- 附录B 复现清单；
+- 附录C 证据索引。
+
+## 参考文献
+
+---
+
+## 附录A：数据字典
+
+### 附录B：复现清单
+"""
+        with self.assertRaisesRegex(
+            ValueError, "附录导航与实际标题不一致：导航=A,B,C；标题=A,B"
+        ):
+            MODULE.validate_source_consistency(source)
+
     def test_configure_reference_document_sets_a4_and_official_body_style(self):
         document = Document()
         MODULE.configure_reference_document(document)
@@ -26,7 +64,7 @@ class ReportBuilderTests(unittest.TestCase):
         self.assertEqual(round(section.left_margin.cm, 1), 3.0)
         normal = document.styles["Normal"]
         self.assertEqual(normal.font.size.pt, 12)
-        self.assertEqual(normal.paragraph_format.line_spacing, 1.0)
+        self.assertEqual(normal.paragraph_format.line_spacing, 1.15)
         self.assertEqual(normal.element.rPr.rFonts.get(qn("w:eastAsia")), "宋体")
 
     def test_style_table_applies_three_line_rules_header_repeat_and_row_integrity(self):

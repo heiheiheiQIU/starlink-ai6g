@@ -31,6 +31,52 @@ EQ_REF = re.compile(r"式\(?(eq:[\w-]+)\)?")
 TAB_LABEL = re.compile(r"<!--\s*(tab:[\w-]+)\s*\|\s*(.*?)\s*-->")
 FIG_LABEL = re.compile(r"<!--\s*(fig:[\w-]+)\s*\|\s*(.*?)\s*-->")
 CLAIM_TOKEN = re.compile(r"\{\{(claim-[\w-]+)\}\}")
+EVENT_COUNT_HEADING = re.compile(r"^###\s+事件流字段（([一二三四五六七八九十]+)类事件）\s*$", re.M)
+APPENDIX_NAV = re.compile(r"^-\s+附录([A-Z])\b", re.M)
+APPENDIX_HEADING = re.compile(r"^#{2,4}\s+附录([A-Z])(?:：|\b)", re.M)
+CHINESE_NUMERALS = {
+    "一": 1,
+    "二": 2,
+    "三": 3,
+    "四": 4,
+    "五": 5,
+    "六": 6,
+    "七": 7,
+    "八": 8,
+    "九": 9,
+    "十": 10,
+}
+
+
+def validate_source_consistency(text: str) -> None:
+    """Reject source declarations that disagree with their rendered content."""
+    event_heading = EVENT_COUNT_HEADING.search(text)
+    if event_heading:
+        declared = CHINESE_NUMERALS.get(event_heading.group(1))
+        following = text[event_heading.end() :]
+        rows: list[str] = []
+        in_table = False
+        for line in following.splitlines():
+            if line.startswith("|"):
+                in_table = True
+                rows.append(line)
+            elif in_table and line.strip():
+                break
+        actual = max(len(rows) - 2, 0)
+        if declared != actual:
+            raise ValueError(f"事件类型声明为{declared}类，表中实际为{actual}类")
+
+    appendix_section = re.search(
+        r"^##\s+七、附录\s*$([\s\S]*?)(?=^##\s+参考文献\s*$)", text, re.M
+    )
+    if appendix_section:
+        navigation = sorted(set(APPENDIX_NAV.findall(appendix_section.group(1))))
+        headings = sorted(set(APPENDIX_HEADING.findall(text[appendix_section.end() :])))
+        if navigation != headings:
+            raise ValueError(
+                "附录导航与实际标题不一致："
+                f"导航={','.join(navigation)}；标题={','.join(headings)}"
+            )
 
 
 def resolve_pandoc() -> Path:
@@ -709,7 +755,9 @@ def main() -> int:
     reference = ensure_reference_doc()
     claims_path = ROOT / "docs" / "materials" / "claims_spec.json"
     claims = json.loads(claims_path.read_text(encoding="utf-8")).get("claims", {})
-    rendered_text = render_claim_tokens(source.read_text(encoding="utf-8"), claims)
+    source_text = source.read_text(encoding="utf-8")
+    validate_source_consistency(source_text)
+    rendered_text = render_claim_tokens(source_text, claims)
     with tempfile.TemporaryDirectory(prefix="xingdi-report-") as directory:
         rendered_source = Path(directory) / source.name
         rendered_source.write_text(rendered_text, encoding="utf-8")
