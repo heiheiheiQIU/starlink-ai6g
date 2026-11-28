@@ -7,6 +7,9 @@
       "unit": "citation",
       "source": "gov.cn + imt2030.org.cn 官方列表页（队长已下载PDF至报告政策材料/并抄录原文）",
       "scope": "政策与白皮书引用；白皮书愿景非工程指标；白皮书发布年份以PDF内页为准",
+      "forbidden_claims": [
+        "将政策目标或白皮书愿景表述为本作品实测指标"
+      ],
       "status": "signed_off"
     },
     "claim-E1": {
@@ -14,6 +17,9 @@
       "unit": "Wh",
       "source": "R2/R3 手算与CLI运行（发送能耗 36W×2s背景+36W×1.03125s发送）",
       "scope": "仅发送段能耗口径；三方独立复算一致",
+      "forbidden_claims": [
+        "将发送段能耗等同于整星能耗或在轨实测能耗"
+      ],
       "status": "signed_off"
     },
     "claim-E2": {
@@ -21,6 +27,9 @@
       "unit": "ms",
       "source": "B WP2 证据 verification.json 与 B H02 scale_timing.json",
       "scope": "本机CPU实测，非目标星上时延",
+      "forbidden_claims": [
+        "宣称本机CPU时延为星上硬件实测时延"
+      ],
       "status": "signed_off"
     },
     "claim-D1": {
@@ -28,6 +37,9 @@
       "unit": "count/20",
       "source": "data/teacher/a_n3_20_v2（SHA 2df964e7…）；A-N4审计+C独立复算",
       "scope": "仅旧20样本冻结包；结论=仅管线回归用途",
+      "forbidden_claims": [
+        "宣称旧样本覆盖困难工况或达到训练准入要求"
+      ],
       "status": "signed_off"
     },
     "claim-D2": {
@@ -35,6 +47,9 @@
       "unit": "weighted-on-time-rate",
       "source": "docs/evidence/B/R5_2026-10-29/per_run.csv（SHA b1203575…）",
       "scope": "开发期规则验证矩阵，非正式实验",
+      "forbidden_claims": [
+        "将开发期规则验证结果作为正式实验裁定或AI增益证据"
+      ],
       "status": "signed_off"
     },
     "claim-D3": {
@@ -42,6 +57,9 @@
       "unit": "MSE",
       "source": "artifacts/models/a_n3_policy_v1/training_summary.json（SHA fc011b87…）",
       "scope": "小规模测试集对照，样本规模限制必须注明",
+      "forbidden_claims": [
+        "将4样本对照外推为泛化性能或正式AI增益"
+      ],
       "status": "signed_off"
     },
     "claim-P2": {
@@ -49,6 +67,9 @@
       "unit": "citation",
       "source": "https://sia.org/affordability-productivity-drive-historic-satellite-industry-growth-satellite-industry-association-releases-29th-annual-state-of-the-satellite-industry-report/（队长2026-11-05已核实页面与数字）",
       "scope": "行业市场数据引用；SIA为国际行业协会权威来源；引用于第5章产业背景",
+      "forbidden_claims": [
+        "将行业市场数据表述为本作品的性能或商用验证"
+      ],
       "status": "signed_off"
     },
     "claim-A1": {
@@ -59,32 +80,164 @@
       "status": "pending"
     },
     "claim-X1": {
-      "value": null,
-      "unit": null,
-      "source": "formal_v1 运行集（待冻结）",
-      "scope": "正式实验总体结果；四档口径之一",
-      "status": "pending"
+      "value": {
+        "cell_count": 18,
+        "trajectories_per_cell": 10,
+        "registered_inputs": 180,
+        "completed_runs_by_policy": {
+          "edf": 180,
+          "value": 180,
+          "learned": 180
+        },
+        "expected_policy_runs": 540,
+        "completed_policy_runs": 540,
+        "failed_policy_runs": 0,
+        "missing_policy_runs": 0,
+        "failed_attempts": 0,
+        "retries": 0,
+        "policy_weighted_on_time_rate": {
+          "edf": 0.4653873291265777,
+          "value": 0.511472638980967,
+          "learned": 0.0
+        }
+      },
+      "unit": "counts and weighted-on-time rates (fractions)",
+      "source": "docs/evidence/B/unified_release_2026-11-12/release.json",
+      "sha256": "c26a97658b0bf366d241f23ee79c7e9dc8e304661f851cc15f3eb29ef52cfb29",
+      "release_version": "formal-v2-release-20261112-v1",
+      "release_status": "released",
+      "scope": "已统一发布的正式总体结果，仅适用于零丢包训练域之外、含随机丢包的登记合成域。",
+      "forbidden_claims": [
+        "真实卫星性能",
+        "真实6G性能",
+        "在轨性能",
+        "AI增益"
+      ],
+      "status": "signed_off"
     },
     "claim-X2": {
-      "value": null,
-      "unit": null,
-      "source": "formal_v1 运行集（待冻结）",
-      "scope": "分工况胜负平热力矩阵",
-      "status": "pending"
+      "value": {
+        "comparisons": {
+          "learned-edf": {
+            "mean_delta": -0.4653873291265777,
+            "ci95": [
+              -0.49422782912931634,
+              -0.43592598002654237
+            ],
+            "paired_count": 180,
+            "formal_verdict": "负",
+            "statistical_verdict": "负"
+          },
+          "learned-value": {
+            "mean_delta": -0.5114726389809671,
+            "ci95": [
+              -0.5385503136194323,
+              -0.4831265616824757
+            ],
+            "paired_count": 180,
+            "formal_verdict": "负",
+            "statistical_verdict": "负"
+          }
+        },
+        "multiplicity": "pointwise_intervals_no_familywise_claim"
+      },
+      "unit": "paired weighted-on-time-rate differences (fractions)",
+      "source": "docs/evidence/B/unified_release_2026-11-12/release.json",
+      "sha256": "c26a97658b0bf366d241f23ee79c7e9dc8e304661f851cc15f3eb29ef52cfb29",
+      "bound_artifacts_sha256": {
+        "docs/evidence/B/delegated_execution_2026-11-10/analysis/paired_deltas.csv": "353f7f589739d2d760ffab415aeb3d79cb59317956e3c6d44ad21134cb2efcf9"
+      },
+      "scope": "登记合成域内的两组预登记配对比较，各自使用点态95%置信区间。",
+      "forbidden_claims": [
+        "族范围显著性（family-wise significance）",
+        "任一策略普遍占优",
+        "AI增益"
+      ],
+      "status": "signed_off"
     },
     "claim-X3": {
-      "value": null,
-      "unit": null,
-      "source": "指定run事件流（待冻结）",
-      "scope": "失败/边界案例行为",
-      "status": "pending"
+      "value": {
+        "failed_policy_runs": 0,
+        "missing_policy_runs": 0,
+        "failed_attempts": 0,
+        "retries": 0,
+        "learned_decisions": 2160,
+        "learned_idle_actions": 2160,
+        "fallback_count": 0,
+        "energy_violation_segments": {
+          "edf": 0,
+          "value": 0,
+          "learned": 0
+        }
+      },
+      "unit": "count",
+      "source": "docs/evidence/B/unified_release_2026-11-12/release.json",
+      "sha256": "c26a97658b0bf366d241f23ee79c7e9dc8e304661f851cc15f3eb29ef52cfb29",
+      "bound_artifacts_sha256": {
+        "docs/evidence/B/delegated_execution_2026-11-10/analysis/failure_ledger.csv": "cbf4f349d9c1d17d214a2d2d9970ea57039052a8a4ae220b45df292e39d65900"
+      },
+      "scope": "冻结模型 a-n3-mlp-v1 在正式登记合成域中退化为全空闲，模型准入失败。能量违例计数仅覆盖本次登记运行。",
+      "forbidden_claims": [
+        "触发回退（fallback）",
+        "AI增益",
+        "由零能量违例外推真实部署安全性"
+      ],
+      "status": "signed_off"
     },
     "claim-R1": {
-      "value": null,
-      "unit": null,
-      "source": "11/08 换机验收记录（待执行）",
-      "scope": "更换机器复现",
-      "status": "pending"
+      "value": {
+        "receipt_status": "accepted_with_notes",
+        "executed_on_distinct_physical_machine": true,
+        "package_sha256": "8b79351f35447fd8764451bfa0151447316dbd90f16b0be1d8f15bbd212664f4",
+        "passed_checks": [
+          "S1",
+          "S2",
+          "S3",
+          "parameter_change_and_new_run_id",
+          "shared_run_id_across_pages",
+          "policy_separated_replay",
+          "paged_events_match_export",
+          "browser_export_download",
+          "engineering_and_negative_AI_results_distinguished"
+        ]
+      },
+      "unit": "engineering acceptance receipt",
+      "source": "docs/evidence/C/offline_second_machine_2026-11-10/C_receipt.json",
+      "sha256": "4dec447a2bc6f0aa5aef1591768196f957f340eea5cd9c4c5fee88ce9857de37",
+      "scope": "仅覆盖 2026-11-10 原交付包的第二台物理机器离线工程复现。",
+      "forbidden_claims": [
+        "授权模型训练",
+        "授权启用Hybrid",
+        "授权发布正式实验结果",
+        "将回执套用于11月13日完整包",
+        "AI增益"
+      ],
+      "status": "signed_off"
+    },
+    "claim-R2": {
+      "value": {
+        "receipt_status": "accepted_with_scope",
+        "package_sha256": "47d21b4186a2ea663e190ff9eaf0f81ce28ad2db3643c1be4c0f780d85a88967",
+        "zip_members": 132,
+        "frozen_payloads": 131,
+        "passed_hash_checks": 131,
+        "rag_inventory": {
+          "documents": 8,
+          "chunks": 77,
+          "collections": 4
+        }
+      },
+      "unit": "offline package inventory and acceptance receipt",
+      "source": "docs/acceptance/C_complete_release_package_acceptance_2026-11-13.md",
+      "sha256": "4afa1119b7633fe2370de949ec73e293a38b986bc5ce8bf5e0c91a00a4aec629",
+      "scope": "2026-11-13 完整离线包在单台机器全新解压目录中的验收。",
+      "forbidden_claims": [
+        "第二台物理机器验收",
+        "真实卫星验证",
+        "真实6G网络验证",
+        "AI增益"
+      ],
+      "status": "signed_off"
     }
   }
 }
