@@ -26,6 +26,7 @@ REFERENCE = REPORT_DIR / "reference_official.docx"
 M_NS = "http://schemas.openxmlformats.org/officeDocument/2006/math"
 W_NS = "http://schemas.openxmlformats.org/wordprocessingml/2006/main"
 V_NS = "urn:schemas-microsoft-com:vml"
+SVG_NS = "http://schemas.microsoft.com/office/drawing/2016/SVG/main"
 EQ_LABEL = re.compile(r"<!--\s*(eq:[\w-]+)\s*-->")
 EQ_REF = re.compile(r"式\(?(eq:[\w-]+)\)?")
 TAB_LABEL = re.compile(r"<!--\s*(tab:[\w-]+)\s*\|\s*(.*?)\s*-->")
@@ -666,12 +667,34 @@ def normalize_body_typography(document) -> None:
             paragraph.alignment = WD_ALIGN_PARAGRAPH.LEFT
 
 
+def add_svg_preview_fallbacks(document) -> None:
+    """Use the checked-in PNG previews when Pandoc emits an SVG-only drawing."""
+    for picture in document.element.iter(qn("pic:pic")):
+        blip = picture.find(f".//{qn('a:blip')}")
+        if blip is None or blip.get(qn("r:embed")):
+            continue
+        if blip.find(f".//{{{SVG_NS}}}svgBlip") is None:
+            continue
+        properties = picture.find(f".//{qn('pic:cNvPr')}")
+        if properties is None:
+            continue
+        source = ROOT / properties.get("descr", "")
+        previews = source.parent / "previews"
+        name = source.with_suffix(".png").name
+        candidates = (previews / "300dpi" / name, previews / name)
+        preview = next((path for path in candidates if path.is_file()), None)
+        if preview is not None:
+            relationship_id, _ = document.part.get_or_add_image(str(preview))
+            blip.set(qn("r:embed"), relationship_id)
+
+
 def postprocess(out: Path, source: Path) -> None:
     document = docx.Document(str(out))
     configure_reference_document(document)
     insert_report_front_matter(document)
     normalize_body_heading_alignment(document)
     normalize_body_typography(document)
+    add_svg_preview_fallbacks(document)
     table_labels = extract_table_labels(source)
     appendix_table_labels = extract_appendix_table_labels(source.read_text(encoding="utf-8"))
     table_bookmark_map: dict[str, str] = {}
