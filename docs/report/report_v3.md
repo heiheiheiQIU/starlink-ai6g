@@ -164,6 +164,10 @@ $$ J_{bit} = \frac{E_{total}}{B_{ok}} $$
 
 图(fig:ai6g-coupling)中的Observation是业务观测入口。图(fig:architecture)从该入口之后展开，单独显示评分、硬约束、协议执行与证据记录的职责。
 
+::: {custom-style="Architecture Strip"}
+业务观测 → AI估值 → 安全约束 → 协议执行与证据
+:::
+
 <!-- fig:architecture | AI评分、确定性约束、协议执行与证据记录分层 -->
 ![](docs/figures/generated/v4/final/F03_评分约束协议分层图.svg){width=14.8cm}
 

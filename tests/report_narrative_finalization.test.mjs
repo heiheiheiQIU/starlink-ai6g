@@ -46,6 +46,11 @@ test('the report binds the five national-final figures among twelve labeled figu
   }
 });
 
+test('an unnumbered architecture strip immediately precedes the signed F03 figure', () => {
+  const architecture = between('### （二）总体架构与业务流程', '### （三）六步流程展开');
+  assert.match(architecture, /::: \{custom-style="Architecture Strip"\}\s*业务观测 → AI估值 → 安全约束 → 协议执行与证据\s*:::\s*<!-- fig:architecture \|/);
+});
+
 test('current capabilities and planned validation are compared side by side', () => {
   const maturity = between('### （一）技术成熟度与依赖条件', '### （二）实施路径与里程碑');
   assert.match(maturity, /\| 当前能力 \| 规划能力 \|/);

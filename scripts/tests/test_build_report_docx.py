@@ -1,11 +1,19 @@
 import tempfile
 import unittest
+from io import BytesIO
 from importlib.util import module_from_spec, spec_from_file_location
 from pathlib import Path
+from unittest.mock import patch
 
 from docx import Document
+from docx.enum.style import WD_STYLE_TYPE
+from docx.enum.text import WD_ALIGN_PARAGRAPH
+from docx.opc.constants import RELATIONSHIP_TYPE
+from docx.opc.packuri import PackURI
+from docx.opc.part import Part
 from docx.oxml.ns import qn
 from lxml import etree
+from PIL import Image
 
 
 SCRIPT = Path(__file__).resolve().parents[1] / "build_report_docx.py"
@@ -16,6 +24,59 @@ SPEC.loader.exec_module(MODULE)
 
 
 class ReportBuilderTests(unittest.TestCase):
+    def test_architecture_strip_is_centered_and_kept_with_the_figure(self):
+        document = Document()
+        strip = document.styles.add_style("Architecture Strip", WD_STYLE_TYPE.PARAGRAPH)
+
+        MODULE.configure_reference_document(document)
+
+        self.assertEqual(strip.paragraph_format.alignment, WD_ALIGN_PARAGRAPH.CENTER)
+        self.assertTrue(strip.paragraph_format.keep_with_next)
+        self.assertTrue(strip.font.bold)
+
+    def test_svg_only_drawing_embeds_its_preview_and_preserves_alt_text(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            preview = root / "figures" / "previews" / "300dpi" / "diagram.png"
+            preview.parent.mkdir(parents=True)
+            Image.new("RGB", (8, 4), (24, 65, 90)).save(preview)
+            document = Document()
+            inline = document.add_picture(str(preview))._inline
+            inline.docPr.set("descr", "Four-layer architecture")
+            picture = inline.find(f".//{qn('pic:pic')}")
+            picture.find(f".//{qn('pic:cNvPr')}").set("descr", "figures/diagram.svg")
+            blip = picture.find(f".//{qn('a:blip')}")
+            placeholder = blip.attrib.pop(qn("r:embed"))
+            document.part.drop_rel(placeholder)
+            vector = Part(
+                PackURI("/word/media/diagram.svg"),
+                "image/svg+xml",
+                b'<svg xmlns="http://www.w3.org/2000/svg" width="8" height="4"/>',
+            )
+            svg_id = document.part.relate_to(vector, RELATIONSHIP_TYPE.IMAGE)
+            extension_list = etree.SubElement(blip, qn("a:extLst"))
+            extension = etree.SubElement(extension_list, qn("a:ext"))
+            svg_blip = etree.SubElement(extension, f"{{{MODULE.SVG_NS}}}svgBlip")
+            svg_blip.set(qn("r:embed"), svg_id)
+
+            before = BytesIO()
+            document.save(before)
+            document = Document(before)
+            with patch.object(MODULE, "ROOT", root):
+                MODULE.add_svg_preview_fallbacks(document)
+            after = BytesIO()
+            document.save(after)
+            result = Document(after)
+
+            inline = result.inline_shapes[0]._inline
+            blip = inline.find(f".//{qn('a:blip')}")
+            fallback = result.part.related_parts[blip.get(qn("r:embed"))]
+            self.assertEqual(fallback.content_type, "image/png")
+            self.assertEqual(fallback.blob, preview.read_bytes())
+            self.assertEqual(inline.docPr.get("descr"), "Four-layer architecture")
+            self.assertEqual(blip.find(f".//{{{MODULE.SVG_NS}}}svgBlip").get(qn("r:embed")), svg_id)
+            self.assertEqual(result.part.related_parts[svg_id].blob, vector.blob)
+
     def test_validate_source_consistency_rejects_event_count_mismatch(self):
         source = """### 事件流字段（七类事件）
 

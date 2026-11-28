@@ -195,6 +195,16 @@ def configure_reference_document(document: docx.Document) -> None:
             styles[name].paragraph_format.space_after = Pt(6)
             _set_first_line_chars(styles[name], 0)
 
+    if "Architecture Strip" in styles:
+        strip = styles["Architecture Strip"]
+        _set_font(strip, "黑体", 11, True)
+        strip.paragraph_format.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        strip.paragraph_format.space_before = Pt(4)
+        strip.paragraph_format.space_after = Pt(4)
+        strip.paragraph_format.keep_with_next = True
+        _set_first_line_chars(strip, 0)
+        _append_child(strip.element.get_or_add_pPr(), "w:shd", **{"w:val": "clear", "w:fill": "F0F4F7"})
+
     if "Table" in [style.name for style in styles]:
         _set_font(styles["Table"], "宋体", 9.5)
         styles["Table"].paragraph_format.line_spacing = 1.0
