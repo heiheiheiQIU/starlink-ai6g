@@ -49,7 +49,9 @@ for (const [id,required] of Object.entries(figures)) test(id+' artwork, provenan
   for (const word of [...required,'证据','范围','合成']) assert.ok(svg.includes(word),word);
   if (id.startsWith('F04')) {
     assert.equal((svg.match(/>负</g) ?? []).length, 2);
-    assert.doesNotMatch(svg, /未完成|pending|Hybrid/);
+    assert.doesNotMatch(svg, /暂缓发布|pending|Hybrid/);
+    assert.equal((svg.match(/未完成/g) ?? []).length, 1);
+    assert.match(svg, /未完成｜运行或复核尚未闭合/);
     for (const rate of ['46.54%', '51.15%', '0%']) assert.ok(svg.includes('>'+rate+'</text>'), rate);
   }
   const data = JSON.parse(contents(pack,'data/'+id+'.json'));
@@ -62,6 +64,21 @@ for (const [id,required] of Object.entries(figures)) test(id+' artwork, provenan
   for (const label of data.numeric_labels) {
     assert.ok(data.source_paths.includes(label.source_path), label.text);
     assert.equal(label.scope, data.scope);
+  }
+  if (id.startsWith('F04')) {
+    const retry = data.numeric_labels.find(label => label.text === '重试 0');
+    assert.equal(retry?.source_path, 'docs/report/claim_values.json');
+    assert.equal(retry?.claim_id, 'claim-X1');
+    const runs = data.numeric_labels.find(label => label.text.startsWith('540/540'));
+    assert.equal(runs?.source_path, 'docs/evidence/B/unified_release_2026-11-12/release.json');
+    assert.doesNotMatch(runs.text, /重试/);
+  }
+  if (id.startsWith('F05')) {
+    const idle = data.numeric_labels.find(label => label.text.startsWith('2160/2160'));
+    assert.equal(idle?.source_path, 'docs/report/claim_values.json');
+    assert.equal(idle?.claim_id, 'claim-X3');
+    const fallback = data.numeric_labels.find(label => label.text === 'fallback 0');
+    assert.equal(fallback?.source_path, 'docs/evidence/B/unified_release_2026-11-12/release.json');
   }
   const pdf=contents(pack,'pdf/'+id+'.pdf').toString('latin1');
   assert.ok(pdf.startsWith('%PDF-') && pdf.includes('%%EOF'));

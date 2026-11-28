@@ -32,9 +32,15 @@
       "scope": "范围｜登记合成仿真；真实卫星数据、真实 6G、飞行硬件、在轨验证及通用泛化均不在本图证据范围。"
     },
     {
-      "text": "540/540 次运行完成　｜　失败 0　缺失 0　重试 0",
+      "text": "540/540 次运行完成　｜　失败 0　缺失 0",
       "source_path": "docs/evidence/B/unified_release_2026-11-12/release.json",
       "scope": "范围｜登记合成仿真；真实卫星数据、真实 6G、飞行硬件、在轨验证及通用泛化均不在本图证据范围。"
+    },
+    {
+      "text": "重试 0",
+      "source_path": "docs/report/claim_values.json",
+      "scope": "范围｜登记合成仿真；真实卫星数据、真实 6G、飞行硬件、在轨验证及通用泛化均不在本图证据范围。",
+      "claim_id": "claim-X1"
     }
   ],
   "facts": {

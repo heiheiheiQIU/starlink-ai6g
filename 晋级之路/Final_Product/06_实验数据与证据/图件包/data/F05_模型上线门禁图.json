@@ -13,8 +13,9 @@
   "numeric_labels": [
     {
       "text": "2160/2160 决策为空闲",
-      "source_path": "docs/evidence/B/unified_release_2026-11-12/release.json",
-      "scope": "范围｜登记合成仿真；真实卫星数据、真实 6G、飞行硬件、在轨验证及通用泛化均不在本图证据范围。"
+      "source_path": "docs/report/claim_values.json",
+      "scope": "范围｜登记合成仿真；真实卫星数据、真实 6G、飞行硬件、在轨验证及通用泛化均不在本图证据范围。",
+      "claim_id": "claim-X3"
     },
     {
       "text": "fallback 0",

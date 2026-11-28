@@ -90,8 +90,8 @@ const box = (x,y,w,h,{title,lines,tone='neutral'}) => {
 const figure = (id,title,subtitle,evidence,source_paths,caption) => ({
   id,title,subtitle,evidence,source_paths,caption,scope,numeric_labels:[],
 });
-const mark = (fig,text,source_path) => {
-  fig.numeric_labels.push({text,source_path,scope});
+const mark = (fig,text,source_path,claim_id) => {
+  fig.numeric_labels.push({text,source_path,scope,...(claim_id ? {claim_id} : {})});
   return text;
 };
 const figures = [];
@@ -170,9 +170,10 @@ f04.body = () => {
     policyBoxes + [300,800,1300].map(x=>route([[x,470],[x,486],[800,486],[800,503]],'cyan',false)).join('') +
     arrow(800,486,800,503) +
     strip(64,503,1472,100,'配对评估｜相同轨迹逐一比较，工况等权汇总',[
-      fact(matrix.completed_policy_runs+'/'+matrix.expected_policy_runs+' 次运行完成　｜　失败 '+matrix.failed_policy_runs+'　缺失 '+matrix.missing_policy_runs+'　重试 '+matrix.retries),
+      fact(matrix.completed_policy_runs+'/'+matrix.expected_policy_runs+' 次运行完成　｜　失败 '+matrix.failed_policy_runs+'　缺失 '+matrix.missing_policy_runs),
     ],'link') +
-    strip(64,629,900,151,'四档裁决规则',['胜｜区间全为正　　等效｜区间含零，未检出稳定差异','负｜区间全为负　　暂缓发布｜运行或复核尚未闭合']) +
+    line(551,574,mark(f04,'重试 '+matrix.retries,registryPath,'claim-X1'),23) +
+    strip(64,629,900,151,'四档裁决规则',['胜｜区间全为正　　等效｜区间含零，未检出稳定差异','负｜区间全为负　　未完成｜运行或复核尚未闭合']) +
     rect(990,629,546,151,'rose','border') + line(1014,667,'已发布裁决',26,{ink:'red',bold:true}) +
     ['EDF','Value'].map((name,i)=>line(1014,703+i*36,'Learned − '+name,25) +
       line(1500,703+i*36,ruling.comparisons['learned-'+name.toLowerCase()].formal_verdict,28,{ink:'red',bold:true,anchor:'end'})).join('');
@@ -187,7 +188,7 @@ f05.body = () => {
   const nodes = [
     {title:'冻结训练来源',lines:['保留冻结数据划分、','模型权重和来源记录']},
     {title:'离线审计',lines:['核查标签分布与动作覆盖、','评估划分和模型输出']},
-    {title:'登记域评估',lines:[mark(f05,admission.learned_idle_actions+'/'+admission.learned_decisions+' 决策为空闲',releasePath),
+    {title:'登记域评估',lines:[mark(f05,admission.learned_idle_actions+'/'+admission.learned_decisions+' 决策为空闲',registryPath,'claim-X3'),
       mark(f05,'fallback '+admission.fallback_count,releasePath)],tone:'link'},
   ];
   return nodes.map((node,i)=>box(64+500*i,195,472,138,node)).join('')+
