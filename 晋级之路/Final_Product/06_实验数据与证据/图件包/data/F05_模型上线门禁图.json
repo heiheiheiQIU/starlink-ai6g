@@ -1,0 +1,30 @@
+{
+  "id": "F05_模型上线门禁图",
+  "title": "模型上线门禁",
+  "subtitle": "冻结模型经过登记域验证，模型准入与规则运行各有裁决",
+  "evidence": "证据｜签核事实登记 · Learned 决策记录及正式发布对象",
+  "source_paths": [
+    "docs/report/claim_values.json",
+    "docs/evidence/B/unified_release_2026-11-12/release.json",
+    "frontend/public/data/formal_v2_release.json",
+    "docs/report/report_v3.md"
+  ],
+  "scope": "范围｜登记合成仿真；真实卫星数据、真实 6G、飞行硬件、在轨验证及通用泛化均不在本图证据范围。",
+  "numeric_labels": [
+    {
+      "text": "2160/2160 决策为空闲",
+      "source_path": "docs/evidence/B/unified_release_2026-11-12/release.json",
+      "scope": "范围｜登记合成仿真；真实卫星数据、真实 6G、飞行硬件、在轨验证及通用泛化均不在本图证据范围。"
+    },
+    {
+      "text": "fallback 0",
+      "source_path": "docs/evidence/B/unified_release_2026-11-12/release.json",
+      "scope": "范围｜登记合成仿真；真实卫星数据、真实 6G、飞行硬件、在轨验证及通用泛化均不在本图证据范围。"
+    }
+  ],
+  "facts": {
+    "learned_decisions": 2160,
+    "learned_idle_actions": 2160,
+    "fallback_count": 0
+  }
+}

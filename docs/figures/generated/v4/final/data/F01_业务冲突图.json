@@ -1,0 +1,50 @@
+{
+  "id": "F01_业务冲突图",
+  "title": "同一接触窗口的业务竞争",
+  "subtitle": "任务价值、截止时间和载荷共同决定有限窗口内的传输取舍",
+  "evidence": "证据｜业务任务分型与典型权重 · 场景设计示意",
+  "source_paths": [
+    "docs/report/report_v3.md"
+  ],
+  "scope": "范围｜登记合成仿真；真实卫星数据、真实 6G、飞行硬件、在轨验证及通用泛化均不在本图证据范围。",
+  "numeric_labels": [
+    {
+      "text": "典型权重 3.0 · 高价值健康告警",
+      "source_path": "docs/report/report_v3.md",
+      "scope": "范围｜登记合成仿真；真实卫星数据、真实 6G、飞行硬件、在轨验证及通用泛化均不在本图证据范围。"
+    },
+    {
+      "text": "典型权重 1.5 · 维持状态趋势",
+      "source_path": "docs/report/report_v3.md",
+      "scope": "范围｜登记合成仿真；真实卫星数据、真实 6G、飞行硬件、在轨验证及通用泛化均不在本图证据范围。"
+    },
+    {
+      "text": "典型权重 1.0 · 补全历史记录",
+      "source_path": "docs/report/report_v3.md",
+      "scope": "范围｜登记合成仿真；真实卫星数据、真实 6G、飞行硬件、在轨验证及通用泛化均不在本图证据范围。"
+    }
+  ],
+  "tasks": [
+    {
+      "name": "异常摘要",
+      "weight": 3,
+      "deadline": "短期限，尽快回传",
+      "payload": "小载荷 · 单块",
+      "need": "高价值健康告警"
+    },
+    {
+      "name": "周期遥测",
+      "weight": 1.5,
+      "deadline": "按周期汇集",
+      "payload": "中等载荷 · 多块",
+      "need": "维持状态趋势"
+    },
+    {
+      "name": "历史批量",
+      "weight": 1,
+      "deadline": "期限宽松，择机回传",
+      "payload": "大载荷 · 可分批",
+      "need": "补全历史记录"
+    }
+  ]
+}

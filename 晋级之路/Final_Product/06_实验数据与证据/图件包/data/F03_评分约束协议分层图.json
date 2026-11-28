@@ -1,0 +1,41 @@
+{
+  "id": "F03_评分约束协议分层图",
+  "title": "评分、约束、协议与证据分层",
+  "subtitle": "AI 提供候选排序；可行性裁决与实际传输由确定性组件负责",
+  "evidence": "证据｜系统分层设计 · 术语登记与审计接口",
+  "source_paths": [
+    "docs/report/report_v3.md",
+    "docs/materials/appendix_CD_terminology_claims_2026-11-04.md"
+  ],
+  "scope": "范围｜登记合成仿真；真实卫星数据、真实 6G、飞行硬件、在轨验证及通用泛化均不在本图证据范围。",
+  "numeric_labels": [],
+  "layers": [
+    {
+      "title": "AI 评分层",
+      "lines": [
+        "可对任务 × 模式候选估分与排序。权限止于排序，禁止放宽硬约束或直接发送。"
+      ]
+    },
+    {
+      "title": "Guard · 确定性约束层",
+      "lines": [
+        "窗口可见性　／　数据位置　／　单在途　／　能量储备　／　字节配额"
+      ],
+      "tone": "limit"
+    },
+    {
+      "title": "协议执行层",
+      "lines": [
+        "分块发送　／　ACK 确认　／　超时重传　／　接收去重"
+      ],
+      "tone": "safe"
+    },
+    {
+      "title": "证据记录层",
+      "lines": [
+        "run_id 关联运行　／　events 记录状态与结果　／　hash 绑定归档产物"
+      ],
+      "tone": "link"
+    }
+  ]
+}
