@@ -70,6 +70,27 @@ test('semantic cross-references resolve and appendices are peer chapters', () =>
   assert.deepEqual([...report.matchAll(/^\[(\d+)\]/gm)].map(([, number]) => Number(number)), [1, 2, 3, 4, 5, 6, 7, 8]);
 });
 
+test('deployment scopes the two signed offline receipts to their own packages', () => {
+  const deployment = between('### （七）系统组成与部署方案', '### （八）任务生命周期逐步走查');
+  const secondMachine = deployment.split('\n\n').find(block => block.includes('{{claim-R1}}'));
+  const cleanFolder = deployment.split('\n\n').find(block => block.includes('{{claim-R2}}'));
+  assert.match(secondMachine ?? '', /2026年11月10日.*原离线包.*第二台物理机器/);
+  assert.match(cleanFolder ?? '', /2026年11月13日.*完整离线包.*单台.*全新解压目录/);
+  for (const figure of ['131', '8份', '77', '4个集合', '22.85秒']) {
+    assert.ok(cleanFolder.includes(figure), `complete-package receipt missing ${figure}`);
+    assert.ok(!secondMachine.includes(figure), `second-machine receipt conflates ${figure}`);
+  }
+  assert.doesNotMatch(cleanFolder, /第二台|两台/);
+  const index = between('### 主张—证据索引', '## 附录B');
+  assert.match(index, /\| claim-R2 \|[^\n]*11月13日[^\n]*单机[^\n]*全新解压目录/);
+});
+
+test('the walkthrough motivates coverage without delimiting policy differences', () => {
+  const walkthrough = between('### （八）任务生命周期逐步走查', '## 四、技术落地性');
+  assert.match(walkthrough, /走查结论[^\n]*期限冲突[^\n]*能量门槛[^\n]*登记实验/);
+  assert.doesNotMatch(walkthrough, /差异只在|差异仅在/);
+});
+
 test('scene summary is a standalone 300 to 500 character official-template section', () => {
   const summary = between('### （六）场景摘要', '## 二、场景需求分析');
   const chineseCharacters = summary.match(/[\u3400-\u9fff]/g)?.length ?? 0;
