@@ -55,6 +55,17 @@ try {
 '''
 
 
+def bundle_metadata(archive, commit, payload_files):
+    raw = archive.read_bytes()
+    return dict(
+        zip=archive.name,
+        bytes=len(raw),
+        sha256=hashlib.sha256(raw).hexdigest(),
+        source_commit=commit,
+        payload_files=payload_files,
+    )
+
+
 def build(output, wheels):
     if output.exists() or output.with_suffix('.zip').exists():
         raise ValueError('Use a new output path')
@@ -130,7 +141,7 @@ SOURCE_PROVENANCE.json 是本包来源。历史包不包含在当前运行源码
     with zipfile.ZipFile(archive,'w',zipfile.ZIP_DEFLATED) as z:
         for path in sorted(output.rglob('*')):
             if path.is_file(): z.write(path,path.relative_to(output).as_posix())
-    metadata = dict(zip=str(archive),bytes=archive.stat().st_size,sha256=sha(archive),source_commit=commit,payload_files=len(sums))
+    metadata = bundle_metadata(archive,commit,len(sums))
     archive.with_suffix('.metadata.json').write_text(json.dumps(metadata,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     print(json.dumps(metadata,ensure_ascii=False))
 
