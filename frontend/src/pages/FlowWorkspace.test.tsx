@@ -9,6 +9,8 @@ describe('six-step operations stage', () => {
     const user = userEvent.setup()
     render(<FlowWorkspace />)
 
+    expect(screen.getByText('星地健康遥测')).toBeInTheDocument()
+    expect(screen.queryByText('XA-202608')).not.toBeInTheDocument()
     const status = screen.getByRole('region', { name: '工程运行状态' })
     expect(status).toHaveTextContent('标准仿真场景')
     expect(status).toHaveTextContent('01 / 06')

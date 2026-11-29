@@ -10,6 +10,8 @@ import {
 describe('flow run session', () => {
   it('advances one deterministic phase at a time and completes at evidence', () => {
     let session = createRunSession()
+    expect(session.runId).toBe('fixture_health_telemetry')
+    expect(session.runId).not.toContain('XA-202608')
     expect(session.stepIndex).toBe(0)
     expect(session.phase).toBe('queued')
     session = advanceSession(session, 6)

@@ -38,7 +38,7 @@ export function createRunSession(): RunSessionState {
     playback: 'paused',
     phase: 'queued',
     stepIndex: 0,
-    runId: 'fixture_XA-202608',
+    runId: 'fixture_health_telemetry',
     lastSync: null,
     evidence: 'unfrozen',
   }
@@ -68,7 +68,7 @@ export function switchRunMode(session: RunSessionState, mode: RunMode): RunSessi
     mode,
     connection: mode === 'live' ? 'offline' : 'fixture',
     playback: 'paused',
-    runId: mode === 'live' ? null : 'fixture_XA-202608',
+    runId: mode === 'live' ? null : 'fixture_health_telemetry',
     evidence: 'unfrozen',
   }
 }

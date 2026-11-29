@@ -64,8 +64,8 @@ export function FlowWorkspace() {
           </button>
         <div className="mission-id">
           <span>MISSION</span>
-          <strong>XA-202608</strong>
-          <small>Observation v2026.10.29</small>
+          <strong>星地健康遥测</strong>
+          <small>Observation v2026.11</small>
         </div>
         </div>
       </header>

@@ -33,7 +33,7 @@ export function OperationsBar({
       : session.connection === 'offline'
         ? '任务服务离线'
         : '任务服务未接入'
-  const displayIdentity = session.mode === 'fixture' ? '标准场景 · XA-202608' : session.runId
+  const displayIdentity = session.mode === 'fixture' ? '标准任务集 · 健康遥测' : session.runId
   return (
     <section className="operations-bar" aria-label="工程运行状态">
       <div className="operations-bar__identity">

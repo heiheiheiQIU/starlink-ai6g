@@ -43,18 +43,22 @@ const decorate = (content,name) => {
 };
 
 const figs = {};
-figs['C-F01_6G星地业务冲突.svg'] = svg('有限窗口里，多个遥测任务争抢同一条星地链路','业务场景示意＋窗口冲突时间轴',`
-<path d="M80 630 Q800 350 1520 630" fill="#EAF1F6" stroke="#B8C8D6" stroke-width="3"/>
-<path d="M80 630 Q800 390 1520 630" fill="none" stroke="${C.cyan}" stroke-width="2" stroke-dasharray="10 12"/>
-${CIRC(1230,240,54,C.navy)}<rect x="1170" y="228" width="120" height="24" rx="8" fill="${C.white}"/><rect x="1120" y="213" width="52" height="54" fill="${C.steel}"/><rect x="1288" y="213" width="52" height="54" fill="${C.steel}"/>${T(1230,320,'低轨卫星',22,700,C.navy,'middle')}
-<path d="M350 630 L390 520 L430 630 Z" fill="${C.steel}"/><ellipse cx="390" cy="515" rx="64" ry="22" fill="${C.white}" stroke="${C.navy}" stroke-width="4"/>${T(390,695,'地面网关',22,700,C.navy,'middle')}
-${L(430,505,1170,270,C.cyan,8)}${T(790,360,'可见窗口内才能传输',23,700,C.cyan,'middle')}
-${R(505,155,500,145,'#FFFFFF',C.grid,18,1.5,'filter="url(#shadow)"')}${T(535,195,'联合决策约束（符号化）',19,900,C.navy)}${T(535,230,'aₜ ∈ Afeasible(sₜ)　·　t ∈ Wvisible',16,700,C.cyan)}${T(535,263,'Eₜ − cost(aₜ) ≥ Ereserve　·　deadlineᵢ ≥ t',16,700,C.amber)}
-${box(90,170,330,140,'健康异常摘要',['高价值 · 短期限 · 小载荷'],C.coral)}${box(90,330,330,140,'周期状态记录',['中价值 · 周期到达'],C.teal)}${box(90,490,330,120,'批量历史数据',['大载荷 · 可延迟'],C.amber)}
-${R(520,670,930,105,C.white,C.grid,16)}${T(545,706,'时间',17,700,C.muted)}${L(610,726,1410,726,C.navy,3)}
-<rect x="690" y="696" width="120" height="60" rx="10" fill="#DDF4F7"/><rect x="1010" y="696" width="170" height="60" rx="10" fill="#DDF4F7"/><rect x="1320" y="696" width="70" height="60" rx="10" fill="#DDF4F7"/>
-${T(750,735,'窗口1',18,700,C.cyan,'middle')}${T(1095,735,'窗口2',18,700,C.cyan,'middle')}${T(1355,735,'窗口3',18,700,C.cyan,'middle')}
-${T(635,680,'任务到达',16,600,C.coral)}${T(890,680,'期限冲突',16,600,C.amber)}${T(1210,680,'能量门槛',16,600,C.teal)}
+figs['C-F01_6G星地业务冲突.svg'] = svg('有限窗口内，多个遥测任务争抢同一条星地链路','三类任务先汇入同一候选队列，再争用短时可见窗口',`
+${box(80,150,320,125,'健康异常摘要',['高价值 · 短期限 · 小载荷'],C.coral)}
+${box(440,150,320,125,'周期状态记录',['中价值 · 周期到达'],C.teal)}
+${box(800,150,320,125,'批量历史数据',['大载荷 · 可延迟'],C.amber)}
+${arrow(240,275,240,330,C.coral,3)}${arrow(600,275,600,330,C.teal,3)}${arrow(960,275,960,330,C.amber,3)}
+${R(170,330,1020,70,'#E8F3F6',C.cyan,14,2)}${T(680,360,'同一候选队列',22,900,C.navy,'middle')}${T(680,387,'窗口、期限、链路余量与能量储备共同决定本轮可发送任务',16,700,C.muted,'middle')}
+<path d="M80 650 Q800 420 1520 650" fill="#EAF1F6" stroke="#B8C8D6" stroke-width="3"/>
+<path d="M80 650 Q800 460 1520 650" fill="none" stroke="${C.cyan}" stroke-width="2" stroke-dasharray="10 12"/>
+${CIRC(1330,300,54,C.navy)}<rect x="1270" y="288" width="120" height="24" rx="8" fill="${C.white}"/><rect x="1220" y="273" width="52" height="54" fill="${C.steel}"/><rect x="1388" y="273" width="52" height="54" fill="${C.steel}"/>${T(1330,380,'低轨卫星',22,700,C.navy,'middle')}
+<path d="M205 650 L250 535 L295 650 Z" fill="${C.steel}"/><ellipse cx="250" cy="530" rx="68" ry="23" fill="${C.white}" stroke="${C.navy}" stroke-width="4"/>${T(250,710,'地面网关',22,700,C.navy,'middle')}
+${arrow(310,525,1265,330,C.cyan,8)}
+${R(650,430,420,62,'#FFFFFF',C.cyan,14,2,'filter="url(#shadow)"')}${T(860,458,'仅在可见窗口内建立发送链路',20,900,C.cyan,'middle')}${T(860,483,'窗口关闭后，未完成任务进入下一轮重排',14,700,C.muted,'middle')}
+${R(410,690,1040,95,C.white,C.grid,16)}${T(435,726,'时间',17,700,C.muted)}${L(500,744,1410,744,C.navy,3)}
+<rect x="590" y="714" width="140" height="60" rx="10" fill="#DDF4F7"/><rect x="905" y="714" width="190" height="60" rx="10" fill="#DDF4F7"/><rect x="1290" y="714" width="90" height="60" rx="10" fill="#DDF4F7"/>
+${T(660,752,'窗口1',18,700,C.cyan,'middle')}${T(1000,752,'窗口2',18,700,C.cyan,'middle')}${T(1335,752,'窗口3',18,700,C.cyan,'middle')}
+${T(535,704,'任务到达',16,700,C.coral)}${T(790,704,'期限冲突',16,700,C.amber)}${T(1165,704,'能量门槛',16,700,C.teal)}
 `,'机制图；不含真实在轨数据。来源：项目业务需求与冻结仿真合同。');
 
 figs['C-F02_三层执行架构六步闭环.svg'] = svg('六步闭环把健康观测变成可追溯的通信决策','三层执行架构＋证据反馈：输入—决策—执行—治理闭环',`
