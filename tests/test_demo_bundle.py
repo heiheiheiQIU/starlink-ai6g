@@ -73,6 +73,37 @@ def test_assistant_launcher_prompts_without_persisting_a_credential():
     assert 'Out-File' not in launcher
 
 
+def test_bundle_metadata_uses_portable_archive_name(tmp_path):
+    from scripts.build_demo_bundle import bundle_metadata
+
+    archive = tmp_path / 'private-user-directory' / 'release.zip'
+    archive.parent.mkdir()
+    archive.write_bytes(b'portable-demo')
+
+    metadata = bundle_metadata(archive, 'a' * 40, 144)
+
+    assert metadata['zip'] == 'release.zip'
+    assert str(tmp_path) not in json.dumps(metadata)
+    assert metadata['bytes'] == len(b'portable-demo')
+    assert metadata['payload_files'] == 144
+
+
+def test_committed_demo_metadata_has_no_builder_path():
+    from pathlib import Path
+    from scripts.build_demo_bundle import ROOT
+
+    metadata_path = (
+        ROOT / '晋级之路' / 'Final_Product' / '05_演示系统'
+        / '星地智调_完整离线演示包_2026-11-29_v3.metadata.json'
+    )
+    metadata = json.loads(metadata_path.read_text(encoding='utf-8'))
+
+    assert metadata['zip'] == Path(metadata['zip']).name
+    assert ':' not in metadata['zip']
+    assert '\\' not in metadata['zip']
+    assert '/' not in metadata['zip']
+
+
 def test_portable_acceptance_requires_indexed_and_cited_assistant():
     from scripts.demo_acceptance import verify_assistant_http
 
