@@ -1,0 +1,91 @@
+{
+  "id": "F04_正式实验三策略裁决图",
+  "title": "正式实验三策略裁决",
+  "subtitle": "登记输入冻结后并行运行策略，再按同一轨迹配对比较",
+  "evidence": "证据｜签核事实登记 · 已发布正式结果",
+  "source_paths": [
+    "docs/report/claim_values.json",
+    "docs/evidence/B/unified_release_2026-11-12/release.json",
+    "frontend/public/data/formal_v2_release.json",
+    "docs/report/report_v3.md"
+  ],
+  "scope": "范围｜登记合成仿真；真实卫星数据、真实 6G、飞行硬件、在轨验证及通用泛化均不在本图证据范围。",
+  "numeric_labels": [
+    {
+      "text": "46.54%",
+      "source_path": "docs/evidence/B/unified_release_2026-11-12/release.json",
+      "scope": "范围｜登记合成仿真；真实卫星数据、真实 6G、飞行硬件、在轨验证及通用泛化均不在本图证据范围。"
+    },
+    {
+      "text": "51.15%",
+      "source_path": "docs/evidence/B/unified_release_2026-11-12/release.json",
+      "scope": "范围｜登记合成仿真；真实卫星数据、真实 6G、飞行硬件、在轨验证及通用泛化均不在本图证据范围。"
+    },
+    {
+      "text": "0%",
+      "source_path": "docs/evidence/B/unified_release_2026-11-12/release.json",
+      "scope": "范围｜登记合成仿真；真实卫星数据、真实 6G、飞行硬件、在轨验证及通用泛化均不在本图证据范围。"
+    },
+    {
+      "text": "18 个工况 × 10 条轨迹 = 180 个输入",
+      "source_path": "docs/evidence/B/unified_release_2026-11-12/release.json",
+      "scope": "范围｜登记合成仿真；真实卫星数据、真实 6G、飞行硬件、在轨验证及通用泛化均不在本图证据范围。"
+    },
+    {
+      "text": "540/540 次运行完成　｜　失败 0　缺失 0",
+      "source_path": "docs/evidence/B/unified_release_2026-11-12/release.json",
+      "scope": "范围｜登记合成仿真；真实卫星数据、真实 6G、飞行硬件、在轨验证及通用泛化均不在本图证据范围。"
+    },
+    {
+      "text": "重试 0",
+      "source_path": "docs/report/claim_values.json",
+      "scope": "范围｜登记合成仿真；真实卫星数据、真实 6G、飞行硬件、在轨验证及通用泛化均不在本图证据范围。",
+      "claim_id": "claim-X1"
+    }
+  ],
+  "facts": {
+    "matrix": {
+      "cell_count": 18,
+      "trajectories_per_cell": 10,
+      "registered_inputs": 180,
+      "completed_runs_by_policy": {
+        "edf": 180,
+        "value": 180,
+        "learned": 180
+      },
+      "expected_policy_runs": 540,
+      "completed_policy_runs": 540,
+      "failed_policy_runs": 0,
+      "missing_policy_runs": 0,
+      "failed_attempts": 0,
+      "retries": 0,
+      "policy_weighted_on_time_rate": {
+        "edf": 0.4653873291265777,
+        "value": 0.511472638980967,
+        "learned": 0
+      }
+    },
+    "comparisons": {
+      "learned-edf": {
+        "mean_delta": -0.4653873291265777,
+        "ci95": [
+          -0.49422782912931634,
+          -0.43592598002654237
+        ],
+        "paired_count": 180,
+        "formal_verdict": "负",
+        "statistical_verdict": "负"
+      },
+      "learned-value": {
+        "mean_delta": -0.5114726389809671,
+        "ci95": [
+          -0.5385503136194323,
+          -0.4831265616824757
+        ],
+        "paired_count": 180,
+        "formal_verdict": "负",
+        "statistical_verdict": "负"
+      }
+    }
+  }
+}

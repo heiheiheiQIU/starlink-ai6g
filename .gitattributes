@@ -80,3 +80,7 @@ docs/evidence/B/unified_release_2026-11-12/** -text -diff
 deliveries/*.zip -text -diff
 # Preserve C second-machine acceptance evidence byte-for-byte across checkouts.
 docs/evidence/C/offline_second_machine_2026-11-10/** -text -diff
+
+# These SVG masters and delivery copies are SHA-256 bound to their LF bytes.
+/docs/figures/generated/v4/final/*.svg text eol=lf
+/晋级之路/Final_Product/06_实验数据与证据/图件包/*.svg text eol=lf

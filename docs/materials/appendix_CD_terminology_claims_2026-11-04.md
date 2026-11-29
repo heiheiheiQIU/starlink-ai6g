@@ -1,6 +1,6 @@
 # 附录C/D 预件：claim 索引模板与术语表初稿（骨架 v2 素材）
 
-日期：2026-11-04。用途：附录C（主张—证据索引表）与附录D（术语表）的框架初稿；claim 编号全篇连续，实验签核前状态一律"待签核"。
+初稿日期为 2026-11-04。附录C索引主张和证据，附录D统一术语。国赛阶段的发布依据、完整 SHA256、适用范围和禁用措辞见[国赛事实登记表](../../晋级之路/Final_Product/06_实验数据与证据/国赛事实登记表.md)。
 
 ## 附录C：主张—证据索引表（模板）
 
@@ -13,12 +13,15 @@
 | claim-D2 | 规则基线矩阵聚合（EDF/value 均值） | docs/evidence/B/R5_2026-10-29/per_run.csv | b1203575… | A 重聚合＋C 前端一致 | 已签核 |
 | claim-D3 | 小规模测试集简单基线对照（线性 0.161 / MLP 0.356） | training_summary.json | fc011b87… | B 独立核对 | 已签核（注明样本规模限制） |
 | claim-A1 | 数据重建（A-N4b）标签质量与覆盖 | a_n4b 审计 JSON | 待生成 | B 验包 | 待签核 |
-| claim-X1 | 正式实验总体结果（四档口径之一） | formal_v1 运行集 | 待冻结 | 配对自助法＋A/B/C 签核 | 待签核 |
-| claim-X2 | 分工况胜负平热力矩阵 | 同上 | 同上 | 同上 | 待签核 |
-| claim-X3 | 失败/边界案例行为 | 指定 run 事件流 | 待冻结 | 事件复读 | 待签核 |
-| claim-R1 | 更换机器复现记录 | 11/08 验收记录 | 新机器产出 SHA | C 操作＋A/B 复核 | 待执行 |
+| claim-X1 | 180 个登记输入，540/540 次运行完成；EDF 46.54%、Value 51.15%、Learned 0% | `docs/evidence/B/unified_release_2026-11-12/release.json` | c26a9765… | 统一发布对象核对 | 已签核 |
+| claim-X2 | Learned 对 EDF、Value 各 180 对，正式与统计裁定均为「负」 | 同一发布对象及绑定的 `paired_deltas.csv` | c26a9765… / 353f7f58… | 点态配对 95% 置信区间 | 已签核 |
+| claim-X3 | Learned 2160/2160 全空闲，回退 0，三策略能量违例片段均为 0 | 同一发布对象及绑定的 `failure_ledger.csv` | c26a9765… / cbf4f349… | 失败账本及决策记录核对 | 已签核 |
+| claim-R1 | 11 月 10 日原交付包通过第二台物理机器离线工程复现 | `docs/evidence/C/offline_second_machine_2026-11-10/C_receipt.json` | 回执 4dec447a… / 原包 8b79351f… | C 独立复现，`accepted_with_notes` | 已签核 |
+| claim-R2 | 11 月 13 日完整离线包含 132 个成员，131/131 个冻结载荷的哈希通过校验；RAG 库含 8 文档、77 片段、4 集合 | `docs/acceptance/C_complete_release_package_acceptance_2026-11-13.md` | 回执 4afa1119… / 完整包 47d21b41… | 单机全新解压目录验收，`accepted_with_scope` | 已签核 |
 
 规则：①正文引用编号与本表一一对应；②"已签核"才可写入材料正文；③任何数字变更必须同步更新哈希与状态；④四档结论口径（胜/等效/负/未完成）由 claim-X1/X2 唯一确定。
+
+原始分析摘要按原字节保留，`result_signoff=pending` 记录分析时的历史状态。独立发布对象 `formal-v2-release-20261112-v1` 的 `release_status=released` 是 claim-X1/X2/X3 在登记合成域内公开使用的依据。
 
 ## 附录D：术语表（初稿）
 

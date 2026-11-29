@@ -1,0 +1,61 @@
+{
+  "id": "F02_AI6G闭环图",
+  "title": "AI 估值与星地通信闭环",
+  "subtitle": "从候选排序到接收结果，协议执行持续更新调度观测",
+  "evidence": "证据｜闭环接口设计 · 约束检查与 ACK 事件链",
+  "source_paths": [
+    "docs/report/report_v3.md",
+    "docs/materials/appendix_CD_terminology_claims_2026-11-04.md"
+  ],
+  "scope": "范围｜登记合成仿真；真实卫星数据、真实 6G、飞行硬件、在轨验证及通用泛化均不在本图证据范围。",
+  "numeric_labels": [],
+  "steps": [
+    {
+      "title": "Observation",
+      "lines": [
+        "任务队列与健康状态",
+        "链路、窗口、丢包、能量"
+      ],
+      "tone": "link"
+    },
+    {
+      "title": "Scorer",
+      "lines": [
+        "估计候选价值",
+        "输出任务 × 模式排序"
+      ]
+    },
+    {
+      "title": "Guard",
+      "lines": [
+        "筛选可执行动作",
+        "按硬约束发送或等待"
+      ],
+      "tone": "limit"
+    },
+    {
+      "title": "下一次观测",
+      "lines": [
+        "更新任务进度与账本",
+        "更新在途、窗口及能量"
+      ],
+      "tone": "link"
+    },
+    {
+      "title": "ACK / 重传",
+      "lines": [
+        "确认推进任务状态",
+        "超时且可行时重传"
+      ],
+      "tone": "link"
+    },
+    {
+      "title": "Gateway",
+      "lines": [
+        "按协议接收数据块",
+        "接收去重并发送 ACK"
+      ],
+      "tone": "safe"
+    }
+  ]
+}

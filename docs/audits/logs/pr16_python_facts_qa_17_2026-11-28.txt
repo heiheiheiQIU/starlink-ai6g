@@ -1,0 +1,5 @@
+Command:
+D:\pro2\.venv\Scripts\python.exe -m pytest -q -p no:cacheprovider tests/test_national_final_claim_registry.py tests/test_national_final_technical_qa.py
+
+Result:
+17 passed in 0.05s

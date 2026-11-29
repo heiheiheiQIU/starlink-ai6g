@@ -113,6 +113,19 @@ class ReportSubmissionLayoutTests(unittest.TestCase):
         self.assertEqual(svg_count, 12)
         self.assertEqual(png_count, 12)
 
+    def test_submission_pdf_has_no_embedded_attachment_tree(self):
+        report = (
+            Path(__file__).resolve().parents[1]
+            / "晋级之路"
+            / "Final_Product"
+            / "01_国赛上传终版"
+            / "技术报告.pdf"
+        )
+        payload = report.read_bytes()
+        self.assertFalse(b"/EmbeddedFiles" in payload)
+        self.assertFalse(b"/Type /Filespec" in payload)
+        self.assertFalse(b"equation-1.xml" in payload)
+
     def test_cover_suppresses_page_number_but_body_footer_keeps_page_field(self):
         document = Document()
         _add_page_numbers(document)
