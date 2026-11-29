@@ -96,9 +96,9 @@ const mark = (fig,text,source_path,claim_id) => {
 };
 const figures = [];
 
-const f01 = figure('F01_业务冲突图','同一接触窗口的业务竞争','任务价值、截止时间和载荷共同决定有限窗口内的传输取舍',
+const f01 = figure('F01_业务冲突图','有限窗口内，多个遥测任务争抢同一条星地链路','任务价值、截止时间和载荷共同决定有限窗口内的传输取舍',
   '证据｜业务任务分型与典型权重 · 场景设计示意', [designPath],
-  '异常摘要、周期遥测与历史批量竞争同一接触窗口。权重来自场景设计表，载荷和期限为相对描述。健康状态改变告警紧迫性或可用传输能量。');
+  '异常摘要、周期遥测与历史批量先汇入同一候选队列，再竞争短时可见窗口。权重来自场景设计表，载荷和期限为相对描述。健康状态改变告警紧迫性或可用传输能量。');
 f01.tasks = [
   {name:'异常摘要',weight:3.0,deadline:'短期限，尽快回传',payload:'小载荷 · 单块',need:'高价值健康告警'},
   {name:'周期遥测',weight:1.5,deadline:'按周期汇集',payload:'中等载荷 · 多块',need:'维持状态趋势'},
@@ -106,13 +106,23 @@ f01.tasks = [
 ];
 f01.body = () => {
   const xs = [64,564,1064];
-  return f01.tasks.map((task,i)=>box(xs[i],203,472,202,{
+  return f01.tasks.map((task,i)=>box(xs[i],190,472,168,{
     title:task.name,lines:[mark(f01,'典型权重 '+task.weight.toFixed(1)+' · '+task.need,designPath),'截止｜'+task.deadline,'载荷｜'+task.payload],
-  })).join('') + xs.map(x=>route([[x+236,405],[x+236,456],[800,456],[800,510]],'cyan',false)).join('') +
-    arrow(800,487,800,510,'cyan') +
-    strip(380,510,840,98,'同一接触窗口',['可见时间与传输容量由竞争任务共享'],'link') +
-    arrow(800,656,800,610,'amber') +
-    strip(220,656,1160,99,'健康状态改变调度边界',['健康异常提高告警紧迫性；保守能量估计收紧可用发送预算。'],'limit');
+  })).join('') + xs.map(x=>route([[x+236,358],[x+236,386],[800,386],[800,414]],'cyan',false)).join('') +
+    arrow(800,386,800,414,'cyan') +
+    strip(360,414,880,82,'同一候选队列',['窗口、期限、链路余量与能量储备共同决定本轮可发送任务。'],'link') +
+    '<path d="M120 760 Q800 555 1480 760" fill="'+colors.pale+'" stroke="'+colors.border+'" stroke-width="3"/>' +
+    '<path d="M120 760 Q800 595 1480 760" fill="none" stroke="'+colors.cyan+'" stroke-width="2" stroke-dasharray="10 12"/>' +
+    '<path d="M192 744 L232 642 L272 744 Z" fill="'+colors.muted+'"/>' +
+    '<ellipse cx="232" cy="638" rx="60" ry="20" fill="'+colors.white+'" stroke="'+colors.ink+'" stroke-width="4"/>' +
+    line(232,792,'地面网关',24,{bold:true,anchor:'middle'}) +
+    '<ellipse cx="1350" cy="552" rx="48" ry="48" fill="'+colors.ink+'"/>' +
+    '<rect x="1294" y="542" width="112" height="20" fill="'+colors.white+'"/>' +
+    '<rect x="1244" y="527" width="50" height="50" fill="'+colors.muted+'"/>' +
+    '<rect x="1406" y="527" width="50" height="50" fill="'+colors.muted+'"/>' +
+    line(1350,624,'低轨卫星',24,{bold:true,anchor:'middle'}) +
+    arrow(292,630,1285,565,'cyan') +
+    strip(570,502,490,72,'可见窗口内建立发送链路',['窗口关闭后，未完成任务进入下一轮重排。'],'safe');
 };
 figures.push(f01);
 
