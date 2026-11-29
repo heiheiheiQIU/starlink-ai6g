@@ -83,5 +83,5 @@
 - [x] Render and inspect both posters at full size and thumbnail size.
 - [x] Run claim, anonymity, file-dimension and broken-reference checks.
 - [x] Record which file is for platform upload and which is for display/sharing.
-- [ ] Commit and push the poster package to the national-final integration branch.
+- [x] Commit and push the poster package to the national-final integration branch.
 
