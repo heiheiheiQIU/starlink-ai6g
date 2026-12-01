@@ -1,0 +1,12 @@
+# 星地智调国赛封板对象 SHA256
+# 生成日期：2026-12-01
+# PPT与新版视频尚未生成，封板后必须追加，不能沿用旧哈希。
+
+46bef845ce60ef2d669b15fea711a375fe61d8eb83e3ff27d1f65fcdbd059c9f  晋级之路/Final_Product/01_国赛上传终版/技术报告_国赛封板版.docx
+5d019c0c19d2812276622e6d1a93e3c2f8cd79f64ae38486aaea61b37c65ca19  晋级之路/Final_Product/01_国赛上传终版/技术报告_国赛封板版.pdf
+5527997228b33cac198e7728f53458fa5a944fc1bd541d6f9d916e4a89b9ef94  晋级之路/Final_Product/02_答辩PPT与海报/星地智调_作品海报_A1横版_200dpi.png
+1633f8aadec5d6b8fe32cb2c9370bf7f84ce33ebcf84d032d56ebc508eebd85b  晋级之路/Final_Product/05_演示系统/星地智调_完整离线演示包_2026-11-29_v3.zip
+38a2080112c3b829bf85a1e02e00b1365d41b5c98e5320b169c2def3659fe1bd  晋级之路/Final_Product/05_演示系统/单机离线验收_2026-11-29.json
+3ebbbd18e7d3ac63e3b51ffeb2dbee2e6589990cb61902096c929a2e80bd700d  晋级之路/Final_Product/06_实验数据与证据/国赛事实登记表.md
+b18fca937bc6907d1eaeedbefc466e7044cb935f9bcda95f3f4d3fbba4c22913  晋级之路/Final_Product/06_实验数据与证据/图件包/manifest.json
+
