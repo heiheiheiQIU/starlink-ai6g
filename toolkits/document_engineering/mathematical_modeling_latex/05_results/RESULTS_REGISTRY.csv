@@ -1,0 +1,2 @@
+result_id,value,unit,source_output,command,input_hash,code_version,status,verified_by,latex_macro,scope,notes
+RES-001,[[VALUE]],[[UNIT]],[[OUTPUT]],[[COMMAND]],[[HASH]],[[VERSION]],draft,,[[MACRO]],[[SCOPE]],示例行

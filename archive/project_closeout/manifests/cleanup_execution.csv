@@ -1,0 +1,8 @@
+path,category,size_bytes_before,status,verified_at,recoverability
+C:\Users\29929\.codex\worktrees\audit-b-formal-results\product\node_modules,dependency_cache,257174535,deleted,2026-12-14 11:10:24 +08:00,regenerate_from_lockfile
+C:\Users\29929\.codex\worktrees\audit-b-formal-results\product\.pnpm-store,package_cache,40960,deleted,2026-12-14 11:10:24 +08:00,regenerate_on_install
+C:\Users\29929\.codex\worktrees\audit-b-formal-results\product\.pytest_cache,test_cache,80379,deleted_after_owner_context_retry,2026-12-14 11:11:03 +08:00,regenerate_on_test
+C:\Users\29929\.codex\worktrees\audit-b-formal-results\product\.presentation-build,build_cache,0,deleted,2026-12-14 11:10:24 +08:00,regenerate_on_build
+C:\Users\29929\.codex\worktrees\audit-b-formal-results\product\晋级之路\Final_Product\05_演示系统\temp\env,temporary_virtualenv,83065000,deleted,2026-12-14 11:10:25 +08:00,regenerate_from_frozen_offline_package
+D:\AI Agent\Codex\Codex-WorkSpace\AAA_Competitions_26_27\Global_AI_Algorithm_Competition_6G\.review-runtime,review_runtime,285971534,deferred_acl_deny_delete,2026-12-14 11:13:00 +08:00,regenerate_from_repository
+D:\AI Agent\Codex\Codex-WorkSpace\AAA_Competitions_26_27\Global_AI_Algorithm_Competition_6G\.pnpm-store,package_cache,275663,deleted,2026-12-14 11:10:26 +08:00,regenerate_on_install

@@ -1,0 +1,6 @@
+tools:
+  - tool_id: TOOL-001
+    name: "[[工具名称]]"
+    model: "[[模型版本]]"
+    access: "[[访问方式]]"
+    status: draft

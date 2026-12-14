@@ -1,0 +1,2 @@
+fact_id,value,unit,source,generation_command,status,verified_by,scope,notes
+F-001,[[VALUE]],[[UNIT]],[[SOURCE]],[[COMMAND]],draft,,[[SCOPE]],示例行，使用前替换或删除

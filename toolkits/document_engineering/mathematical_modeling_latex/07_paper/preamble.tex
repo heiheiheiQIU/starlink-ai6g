@@ -1,0 +1,15 @@
+\usepackage[a4paper,top=2.5cm,bottom=2.5cm,left=2.5cm,right=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,xcolor,siunitx}
+\usepackage[hidelinks]{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+\crefname{equation}{式}{式}
+\crefname{figure}{图}{图}
+\crefname{table}{表}{表}
+\crefname{section}{节}{节}
+\setlength{\parindent}{2em}
+\linespread{1.35}
+\newcommand{\Result}[2]{#2}
+\newcommand{\ClaimTrace}[1]{}
+\newcommand{\DecisionTrace}[1]{}
+% \detokenize 允许状态编号中安全使用下划线、冒号等字符。
+\newcommand{\Pending}[1]{\fcolorbox{red}{red!8}{\textcolor{red}{\ttfamily\footnotesize\detokenize{#1}}}}
