@@ -1,0 +1,2 @@
+test_id,comparison,method,null_hypothesis,effect_size,p_value,confidence_interval,assumptions,multiple_correction,status
+STAT-001,,,,,,,,,pending

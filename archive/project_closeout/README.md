@@ -20,6 +20,7 @@
 - 仓库内总入口：[`toolkits/document_engineering/README.md`](../../toolkits/document_engineering/README.md)
 - Word 技术报告工程：[`toolkits/document_engineering/technical_report_word`](../../toolkits/document_engineering/technical_report_word)
 - LaTeX 数学建模论文工程：[`toolkits/document_engineering/mathematical_modeling_latex`](../../toolkits/document_engineering/mathematical_modeling_latex)
+- LaTeX 普通学术论文工程：[`toolkits/document_engineering/academic_paper_latex`](../../toolkits/document_engineering/academic_paper_latex)
 - D 盘公共复用副本：`D:/AI Agent/Codex/Codex-WorkSpace/Reusable_Document_Engineering`
 
 ## 30 秒项目说明

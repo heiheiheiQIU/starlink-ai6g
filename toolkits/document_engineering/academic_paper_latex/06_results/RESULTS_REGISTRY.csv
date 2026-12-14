@@ -1,0 +1,2 @@
+result_id,experiment_id,metric,value,unit,aggregation,uncertainty,source_output,command,status,latex_macro
+RES-001,EXP-001,,,,,,,,pending,ResultPrimary
